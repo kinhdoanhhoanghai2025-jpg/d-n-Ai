@@ -1,0 +1,11 @@
+# Khoá bí mật – không bao giờ đưa lên GitHub
+.env
+.env*.local
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+.vercel/
+*.log
+.DS_Store
