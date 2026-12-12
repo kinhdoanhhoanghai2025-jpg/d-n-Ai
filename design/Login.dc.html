@@ -11,12 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#0F766E}a:hover{color:#115E59}
+a{color:#1D4ED8}a:hover{color:#1E40AF}
 button,input{font:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #99F6E4;outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #BFDBFE;outline-offset:2px}
 </style>
 </helmet>
-<div style="min-height: 100vh; box-sizing: border-box; padding: 40px 20px; background: #F6F8F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B262E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+<div style="min-height: 100vh; box-sizing: border-box; padding: 40px 20px; background: #F5F8FC; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B262E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
   <div style="position: relative; width: 100%; max-width: 440px; display: flex; justify-content: flex-end">
     <div role="group" aria-label="Ngôn ngữ" style="display: flex; border: 1px solid #CDD5DA; border-radius: 8px; overflow: hidden">
       <button onClick="{{setVi}}" style="{{viStyle}}">VI</button>
@@ -25,7 +25,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #99F6
   </div>
   <div style="width: 100%; max-width: 440px; background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 18px; padding: 36px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; align-items: center; gap: 12px">
-      <div style="width: 44px; height: 44px; border-radius: 12px; background: #0F766E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">AI</div>
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: #1D4ED8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">AI</div>
       <div style="display: flex; flex-direction: column">
         <strong style="font-size: 18px">Trợ lý Marketing AI</strong>
         <span style="font-size: 13px; color: #56626B">Phòng Marketing</span>
@@ -40,7 +40,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #99F6
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">{{t.email}}
           <input type="email" value="{{email}}" onChange="{{setEmail}}" placeholder="ten@congty.vn" style="height: 48px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 14px; font-size: 16px; font-weight: 400">
         </label>
-        <button onClick="{{send}}" style="height: 50px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">{{t.btn}}</button>
+        <button onClick="{{send}}" style="height: 50px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">{{t.btn}}</button>
         <p style="margin: 0; font-size: 13px; color: #56626B; line-height: 1.5">{{t.note}}</p>
       </div>
     </sc-if>
@@ -48,7 +48,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #99F6
       <div style="display: flex; flex-direction: column; gap: 14px">
         <h1 style="margin: 0; font-size: 24px">Kiểm tra hộp thư của bạn</h1>
         <p style="margin: 0; font-size: 15px; line-height: 1.55">Mình vừa gửi link đăng nhập tới <strong>{{email}}</strong>. Bấm vào link trong email để vào app. Link có hiệu lực 15 phút.</p>
-        <a href="Main.dc.html" style="height: 50px; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Mô phỏng: bấm link trong email</a>
+        <a href="Main.dc.html" style="height: 50px; border-radius: 10px; background: #1D4ED8; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Mô phỏng: bấm link trong email</a>
         <button onClick="{{back}}" style="height: 44px; border-radius: 10px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600; cursor: pointer">Dùng email khác</button>
       </div>
     </sc-if>

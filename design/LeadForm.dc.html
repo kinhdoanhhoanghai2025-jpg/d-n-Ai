@@ -11,15 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#0F766E}a:hover{color:#115E59}
+a{color:#1D4ED8}a:hover{color:#1E40AF}
 button,input,select,textarea{font:inherit;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #99F6E4;outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #BFDBFE;outline-offset:2px}
 </style>
 </helmet>
-<div style="min-height: 100vh; box-sizing: border-box; padding: 40px 20px; background: #F0F7F6; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B262E; display: flex; justify-content: center; align-items: flex-start">
-  <div style="width: 100%; max-width: 560px; background: #FFFFFF; border: 1px solid #DCE7E5; border-radius: 18px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="min-height: 100vh; box-sizing: border-box; padding: 40px 20px; background: #F0F5FC; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B262E; display: flex; justify-content: center; align-items: flex-start">
+  <div style="width: 100%; max-width: 560px; background: #FFFFFF; border: 1px solid #DBE4F0; border-radius: 18px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; align-items: center; gap: 12px">
-      <div data-picture-slot="contain" style="width: 52px; height: 52px; border-radius: 12px; background: #E6F4F1; color: #0F766E; font-size: 11px; display: flex; align-items: center; justify-content: center">Logo</div>
+      <div data-picture-slot="contain" style="width: 52px; height: 52px; border-radius: 12px; background: #E8EFFD; color: #1D4ED8; font-size: 11px; display: flex; align-items: center; justify-content: center">Logo</div>
       <div style="display: flex; flex-direction: column">
         <strong style="font-size: 16px">Mytocel MSK Việt Nam</strong>
         <span style="font-size: 13px; color: #56626B">Chương trình: Cuối năm – Bệnh viện</span>
@@ -65,7 +65,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           <span>Tôi đồng ý cho công ty liên hệ tư vấn qua điện thoại, Zalo hoặc email, và lưu thông tin này cho mục đích tư vấn.</span>
         </label>
         <sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; color: #B91C1C">Vui lòng đánh dấu đồng ý để chúng tôi được phép liên hệ với bạn.</span></sc-if>
-        <button onClick="{{submit}}" style="height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Gửi thông tin</button>
+        <button onClick="{{submit}}" style="height: 52px; border-radius: 12px; border: 0; background: #1D4ED8; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Gửi thông tin</button>
         <p style="margin: 0; font-size: 12px; color: #56626B; line-height: 1.5">Thông tin của bạn được bảo vệ theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
       </div>
     </sc-if>
@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <div style="display: flex; flex-direction: column; gap: 12px">
         <h1 style="margin: 0; font-size: 24px">Cảm ơn bạn đã đăng ký</h1>
         <p style="margin: 0; line-height: 1.55">Nhân viên tư vấn sẽ liên hệ với bạn trong vòng 1 ngày làm việc.</p>
-        <div style="background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 10px; padding: 12px; font-size: 13px; color: #0F5F58; line-height: 1.5">Trong app: lead mới xuất hiện ở màn hình Lead, trạng thái "Mới", gắn chiến dịch "Cuối năm – Bệnh viện", chờ Trưởng phòng giao cho sales.</div>
+        <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 12px; font-size: 13px; color: #1E3A8A; line-height: 1.5">Trong app: lead mới xuất hiện ở màn hình Lead, trạng thái "Mới", gắn chiến dịch "Cuối năm – Bệnh viện", chờ Trưởng phòng giao cho sales.</div>
         <a href="Main.dc.html">Về app (màn hình chính)</a>
       </div>
     </sc-if>
@@ -85,7 +85,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { type: 'b2b', agree: false, err: false, sent: false }; }
   renderVals() {
     const s = this.state;
-    const opt = (on) => 'flex: 1 1 200px; display: flex; gap: 8px; align-items: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 2px solid ' + (on ? '#0F766E' : '#E5E9EC') + '; background: ' + (on ? '#F0FDFA' : '#FFFFFF');
+    const opt = (on) => 'flex: 1 1 200px; display: flex; gap: 8px; align-items: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 2px solid ' + (on ? '#1D4ED8' : '#E5E9EC') + '; background: ' + (on ? '#EFF6FF' : '#FFFFFF');
     return {
       isB2B: s.type === 'b2b', isB2C: s.type === 'b2c', b2bStyle: opt(s.type === 'b2b'), b2cStyle: opt(s.type === 'b2c'),
       pickB2B: () => this.setState({ type: 'b2b' }), pickB2C: () => this.setState({ type: 'b2c' }),

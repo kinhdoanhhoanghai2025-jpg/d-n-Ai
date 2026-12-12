@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F8F9}
-a{color:#0F766E}a:hover{color:#115E59}
+body{margin:0;background:#F5F8FC}
+a{color:#1D4ED8}a:hover{color:#1E40AF}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #99F6E4;outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #BFDBFE;outline-offset:2px}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
 .t th,.t td{border-bottom:1px solid #E5E9EC;padding:12px 14px;text-align:left;vertical-align:middle}
 .t th{background:#F8FAFB;font-size:13px;color:#56626B;font-weight:600}
@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <!-- SIDEBAR -->
 <nav aria-label="Menu chính" style="flex: 1 1 232px; max-width: 260px; min-width: 220px; background: #FFFFFF; border-right: 1px solid #E5E9EC; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
   <div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px">
-    <div style="width: 36px; height: 36px; border-radius: 10px; background: #0F766E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">AI</div>
+    <div style="width: 36px; height: 36px; border-radius: 10px; background: #1D4ED8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">AI</div>
     <div style="display: flex; flex-direction: column">
       <strong style="font-size: 15px; line-height: 1.2">Trợ lý Marketing</strong>
       <span style="font-size: 12px; color: #56626B">Phòng MKT</span>
@@ -69,13 +69,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <button onClick="{{setVi}}" aria-pressed="{{isVi}}" style="{{viStyle}}">VI</button>
         <button onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">EN</button>
       </div>
-      <button onClick="{{toggleAsst}}" aria-expanded="{{asstOpen}}" style="height: 52px; padding: 0 20px 0 6px; border-radius: 26px; border: 0; background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 0 4px #CCFBF1, 0 6px 16px rgba(15, 118, 110, 0.35)">
+      <button onClick="{{toggleAsst}}" aria-expanded="{{asstOpen}}" style="height: 52px; padding: 0 20px 0 6px; border-radius: 26px; border: 0; background: #1D4ED8; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 0 4px #DBEAFE, 0 6px 16px rgba(29, 78, 216, 0.35)">
         <span style="width: 40px; height: 40px; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden">
-          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0v3H8z" fill="#0F766E"></path><g fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"><path d="M9.5 16.5c-1 4-4 5-5.5 8"></path><path d="M13 17c0 4-2 6-2 10"></path><path d="M19 17c0 4 2 6 2 10"></path><path d="M22.5 16.5c1 4 4 5 5.5 8"></path></g><circle cx="13" cy="12.5" r="1.7" fill="#FFFFFF"></circle><circle cx="19" cy="12.5" r="1.7" fill="#FFFFFF"></circle></svg>
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0v3H8z" fill="#1D4ED8"></path><g fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round"><path d="M9.5 16.5c-1 4-4 5-5.5 8"></path><path d="M13 17c0 4-2 6-2 10"></path><path d="M19 17c0 4 2 6 2 10"></path><path d="M22.5 16.5c1 4 4 5 5.5 8"></path></g><circle cx="13" cy="12.5" r="1.7" fill="#FFFFFF"></circle><circle cx="19" cy="12.5" r="1.7" fill="#FFFFFF"></circle></svg>
         </span>
         {{t.assistant}}
       </button>
-      <div title="{{me.name}}" style="width: 40px; height: 40px; border-radius: 20px; background: #E6F4F1; color: #0F766E; font-weight: 700; display: flex; align-items: center; justify-content: center">{{me.initial}}</div>
+      <div title="{{me.name}}" style="width: 40px; height: 40px; border-radius: 20px; background: #E8EFFD; color: #1D4ED8; font-weight: 700; display: flex; align-items: center; justify-content: center">{{me.initial}}</div>
     </div>
   </header>
 
@@ -95,7 +95,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <h1 style="margin: 0; font-size: 26px; line-height: 1.25">Chào {{me.short}}, đây là việc của bạn hôm nay</h1>
             <p style="margin: 4px 0 0; color: #56626B">Thứ Bảy, 12/12/2026 · {{brandName}}</p>
           </div>
-          <button onClick="{{goBrief}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Dán brief, AI lên bài</button>
+          <button onClick="{{goBrief}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">+ Dán brief, AI lên bài</button>
         </div>
 
         <section aria-label="Hướng dẫn bấm thử" style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
@@ -147,7 +147,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <button onClick="{{viewMonth}}" style="{{monthBtnStyle}}">Tháng</button>
               <button onClick="{{viewWeek}}" style="{{weekBtnStyle}}">Tuần</button>
             </div>
-            <button onClick="{{goBrief}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Bài mới</button>
+            <button onClick="{{goBrief}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">+ Bài mới</button>
           </div>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
@@ -249,7 +249,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <textarea value="{{briefText}}" onChange="{{setBriefText}}" rows="7" style="border: 1px solid #CDD5DA; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 400; line-height: 1.55; resize: vertical; background: #FBFCFC"></textarea>
           </label>
           <div style="display: flex; gap: 10px; flex-wrap: wrap">
-            <button onClick="{{genIdeas}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">AI đề xuất ý tưởng</button>
+            <button onClick="{{genIdeas}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">AI đề xuất ý tưởng</button>
             <span style="align-self: center; font-size: 13px; color: #56626B">AI dùng giọng văn của thương hiệu và danh sách từ cấm trong Cài đặt.</span>
           </div>
         </section>
@@ -260,7 +260,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
               <sc-for list="{{ideas}}" as="idea" hint-placeholder-count="4">
                 <button onClick="{{idea.pick}}" aria-pressed="{{idea.selected}}" style="{{idea.style}}">
-                  <span style="font-size: 12px; font-weight: 600; color: #0F766E">{{idea.angle}}</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #1D4ED8">{{idea.angle}}</span>
                   <span style="font-weight: 600; font-size: 15px; line-height: 1.35">{{idea.title}}</span>
                   <span style="font-size: 13px; color: #56626B">{{idea.desc}}</span>
                 </button>
@@ -283,7 +283,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                     <span style="font-size: 12px; color: #56626B">{{d.hint}}</span>
                   </div>
                   <sc-if value="{{d.editing}}" hint-placeholder-val="{{ false }}">
-                    <textarea value="{{d.text}}" onChange="{{d.change}}" rows="10" aria-label="Sửa nháp" style="border: 1px solid #0F766E; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.55; resize: vertical"></textarea>
+                    <textarea value="{{d.text}}" onChange="{{d.change}}" rows="10" aria-label="Sửa nháp" style="border: 1px solid #1D4ED8; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.55; resize: vertical"></textarea>
                   </sc-if>
                   <sc-if value="{{d.viewing}}" hint-placeholder-val="{{ true }}">
                     <div style="white-space: pre-line; font-size: 14px; line-height: 1.6; background: #FBFCFC; border: 1px solid #EEF1F3; border-radius: 10px; padding: 12px">{{d.text}}</div>
@@ -297,7 +297,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 14px 16px">
               <span style="flex: 1 1 300px; font-size: 14px; color: #78350F">Nháp chưa được lưu. Bấm "Lưu thành bài" để đưa vào lịch (trạng thái Đang viết), sau đó chạy soát AI và gửi duyệt.</span>
-              <button onClick="{{saveDraft}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Lưu thành bài</button>
+              <button onClick="{{saveDraft}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">Lưu thành bài</button>
             </div>
           </section>
         </sc-if>
@@ -307,7 +307,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <!-- ============ POST DETAIL ============ -->
     <sc-if value="{{isPost}}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; flex-direction: column; gap: 16px">
-        <button onClick="{{goCalendar}}" style="align-self: flex-start; border: 0; background: transparent; color: #0F766E; font-weight: 600; height: 36px; padding: 0">‹ Về lịch nội dung</button>
+        <button onClick="{{goCalendar}}" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; font-weight: 600; height: 36px; padding: 0">‹ Về lịch nội dung</button>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
           <h1 style="margin: 0; font-size: 24px; line-height: 1.3; flex: 1 1 400px">{{cur.title}}</h1>
           <span style="{{cur.chipStyleLg}}">{{cur.statusLabel}}</span>
@@ -325,7 +325,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <div style="display: flex; flex-wrap: wrap; gap: 10px">
                 <sc-for list="{{attachments}}" as="at" hint-placeholder-count="2">
                   <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #E5E9EC; border-radius: 10px; padding: 8px 12px; font-size: 13px">
-                    <span style="width: 34px; height: 34px; border-radius: 8px; background: #E6F4F1; color: #0F766E; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{at.kind}}</span>
+                    <span style="width: 34px; height: 34px; border-radius: 8px; background: #E8EFFD; color: #1D4ED8; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{at.kind}}</span>
                     <span>{{at.name}}</span>
                   </div>
                 </sc-for>
@@ -347,7 +347,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between">
                 <h2 style="margin: 0; font-size: 17px">Kết quả soát AI</h2>
                 <sc-if value="{{canEdit}}" hint-placeholder-val="{{ true }}">
-                  <button onClick="{{runCheck}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #0F766E; background: #F0FDFA; color: #0F766E; font-weight: 600">{{checkBtnLabel}}</button>
+                  <button onClick="{{runCheck}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #1D4ED8; background: #EFF6FF; color: #1D4ED8; font-weight: 600">{{checkBtnLabel}}</button>
                 </sc-if>
               </div>
               <sc-if value="{{notChecked}}" hint-placeholder-val="{{ true }}">
@@ -456,12 +456,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <span style="{{q.chipStyle}}">{{q.statusLabel}}</span>
               <span style="font-size: 13px; color: #56626B">{{q.brandName}} · {{q.chFull}} · {{q.ownerName}} · đăng {{q.time}} ngày {{q.day}}/12</span>
             </div>
-            <button onClick="{{q.open}}" style="text-align: left; border: 0; background: transparent; padding: 0; font-size: 18px; font-weight: 600; color: #0F766E; text-decoration: underline">{{q.title}}</button>
+            <button onClick="{{q.open}}" style="text-align: left; border: 0; background: transparent; padding: 0; font-size: 18px; font-weight: 600; color: #1D4ED8; text-decoration: underline">{{q.title}}</button>
             <p style="margin: 0; font-size: 14px; color: #3C4A53; white-space: pre-line; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical">{{q.excerpt}}</p>
             <span style="font-size: 13px; color: #15803D">Soát AI: {{q.checkNote}}</span>
             <sc-if value="{{q.canAct}}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-wrap: wrap; gap: 10px">
-                <button onClick="{{q.approve}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Duyệt</button>
+                <button onClick="{{q.approve}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">Duyệt</button>
                 <button onClick="{{q.reject}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid #B91C1C; background: #FFFFFF; color: #B91C1C; font-weight: 600">Yêu cầu sửa</button>
               </div>
             </sc-if>
@@ -488,13 +488,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
           <h1 style="margin: 0; font-size: 26px">Chiến dịch</h1>
           <div style="display: flex; gap: 8px; flex-wrap: wrap">
-            <button onClick="{{openImport}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #0F766E; background: #FFFFFF; color: #0F766E; font-weight: 600">Nhập file CSV/Excel</button>
-            <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Chiến dịch mới</button>
+            <button onClick="{{openImport}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #1D4ED8; background: #FFFFFF; color: #1D4ED8; font-weight: 600">Nhập file CSV/Excel</button>
+            <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">+ Chiến dịch mới</button>
           </div>
         </div>
 
         <sc-if value="{{importOpen}}" hint-placeholder-val="{{ false }}">
-          <section style="background: #FFFFFF; border: 2px solid #0F766E; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <section style="background: #FFFFFF; border: 2px solid #1D4ED8; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
               <h2 style="margin: 0; font-size: 18px">Nhập số liệu quảng cáo</h2>
               <button onClick="{{closeImport}}" aria-label="Đóng" style="width: 40px; height: 40px; border: 0; background: transparent; font-size: 20px">×</button>
@@ -524,7 +524,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                   </table>
                 </div>
                 <div style="display: flex; gap: 8px">
-                  <button onClick="{{saveImport}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Lưu 3 dòng mới</button>
+                  <button onClick="{{saveImport}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">Lưu 3 dòng mới</button>
                   <button onClick="{{closeImport}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600">Huỷ</button>
                 </div>
               </div>
@@ -538,7 +538,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <tbody>
               <sc-for list="{{campRows}}" as="c" hint-placeholder-count="5">
                 <tr style="{{c.rowStyle}}">
-                  <th scope="row" style="font-weight: 600"><button onClick="{{c.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; color: #0F766E; font-weight: 600; text-decoration: underline">{{c.name}}</button><div style="font-size: 12px; color: #56626B; font-weight: 400">{{c.brandName}} · {{c.aud}}</div></th>
+                  <th scope="row" style="font-weight: 600"><button onClick="{{c.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; color: #1D4ED8; font-weight: 600; text-decoration: underline">{{c.name}}</button><div style="font-size: 12px; color: #56626B; font-weight: 400">{{c.brandName}} · {{c.aud}}</div></th>
                   <td>{{c.ch}}</td><td>{{c.start}} – {{c.end}}</td><td>{{c.budgetF}}</td><td>{{c.spendF}}</td><td>{{c.leads}}</td><td style="font-weight: 600">{{c.cplF}}</td><td>{{c.orders}}</td>
                 </tr>
               </sc-for>
@@ -600,13 +600,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap">
             <a href="LeadForm.dc.html" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #CDD5DA; background: #FFFFFF; color: #1B262E; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none">Xem form công khai</a>
-            <button onClick="{{exportLeads}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #0F766E; background: #FFFFFF; color: #0F766E; font-weight: 600">Xuất Excel</button>
-            <button onClick="{{toggleAddLead}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Thêm lead</button>
+            <button onClick="{{exportLeads}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #1D4ED8; background: #FFFFFF; color: #1D4ED8; font-weight: 600">Xuất Excel</button>
+            <button onClick="{{toggleAddLead}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">+ Thêm lead</button>
           </div>
         </div>
 
         <sc-if value="{{addLeadOpen}}" hint-placeholder-val="{{ false }}">
-          <section style="background: #FFFFFF; border: 2px solid #0F766E; border-radius: 14px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+          <section style="background: #FFFFFF; border: 2px solid #1D4ED8; border-radius: 14px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
             <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 220px">Tên khách / cơ sở y tế
               <input value="{{newLeadName}}" onChange="{{setNewLeadName}}" style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; font-weight: 400">
             </label>
@@ -617,7 +617,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <select style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-weight: 400"><option>Cuối năm – Bệnh viện</option><option>TikTok thoái hoá cột sống</option><option>Webinar AI y tế</option></select>
             </label>
             <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; flex: 1 1 260px; min-height: 42px"><input type="checkbox" checked style="width: 18px; height: 18px"> Khách đã đồng ý cho công ty liên hệ</label>
-            <button onClick="{{addLead}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Lưu lead</button>
+            <button onClick="{{addLead}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">Lưu lead</button>
           </section>
         </sc-if>
 
@@ -720,7 +720,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <div style="display: flex; flex-direction: column; gap: 16px">
         <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
           <h1 style="margin: 0; font-size: 26px">Kho tài sản</h1>
-          <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Tải lên</button>
+          <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">+ Tải lên</button>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
           <sc-for list="{{assetTabs}}" as="at" hint-placeholder-count="6">
@@ -737,7 +737,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
                 <strong style="font-size: 14px; line-height: 1.35; word-break: break-word">{{a.name}}</strong>
                 <span style="font-size: 12px; color: #56626B">{{a.brandName}} · {{a.size}}</span>
-                <span style="font-size: 12px; color: #0F5F58">{{a.tags}}</span>
+                <span style="font-size: 12px; color: #1E3A8A">{{a.tags}}</span>
               </div>
             </article>
           </sc-for>
@@ -754,7 +754,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <p style="margin: 4px 0 0; color: #56626B">{{prodIntro}}</p>
           </div>
           <sc-if value="{{canEditProducts}}" hint-placeholder-val="{{ true }}">
-            <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Thêm sản phẩm / giấy phép</button>
+            <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">+ Thêm sản phẩm / giấy phép</button>
           </sc-if>
         </div>
         <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow-x: auto">
@@ -763,7 +763,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <tbody>
               <sc-for list="{{prodRows}}" as="p" hint-placeholder-count="4">
                 <tr>
-                  <th scope="row" style="font-weight: 600"><button onClick="{{p.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; color: #0F766E; font-weight: 600; text-decoration: underline">{{p.name}}</button><div style="font-size: 12px; color: #56626B; font-weight: 400">{{p.brandName}} · {{p.aud}}</div></th>
+                  <th scope="row" style="font-weight: 600"><button onClick="{{p.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; color: #1D4ED8; font-weight: 600; text-decoration: underline">{{p.name}}</button><div style="font-size: 12px; color: #56626B; font-weight: 400">{{p.brandName}} · {{p.aud}}</div></th>
                   <td>{{p.group}}</td><td>{{p.reg}}</td><td>{{p.xnqc}}</td>
                   <td><span style="{{p.expStyle}}">{{p.expLabel}}</span></td>
                   <td><a href="#ho-so">{{p.pdf}}</a></td>
@@ -796,7 +796,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
             <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
               <div style="display: flex; align-items: center; gap: 12px">
-                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 12px; background: #E6F4F1; color: #0F766E; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center">Logo</div>
+                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 12px; background: #E8EFFD; color: #1D4ED8; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center">Logo</div>
                 <h2 style="margin: 0; font-size: 18px">Mytocel MSK Việt Nam</h2>
               </div>
               <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Giọng văn
@@ -855,7 +855,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px">Vai trò
                 <select style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-weight: 400"><option>Nhân viên MKT</option><option>Pháp chế</option><option>Sales</option><option>Trưởng phòng</option></select>
               </label>
-              <button style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Gửi lời mời</button>
+              <button style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">Gửi lời mời</button>
             </section>
             <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow-x: auto">
               <table class="t" style="min-width: 680px">
@@ -889,7 +889,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               <dt style="color: #56626B">Bộ hẹn giờ đăng bài</dt><dd style="margin: 0">Chạy mỗi 5 phút</dd>
             </dl>
             <div style="display: flex; gap: 8px; flex-wrap: wrap">
-              <button onClick="{{testWindsor}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #0F766E; background: #FFFFFF; color: #0F766E; font-weight: 600">Kiểm tra kết nối</button>
+              <button onClick="{{testWindsor}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #1D4ED8; background: #FFFFFF; color: #1D4ED8; font-weight: 600">Kiểm tra kết nối</button>
               <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600">Đổi khoá API</button>
             </div>
           </section>
@@ -904,8 +904,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <aside aria-label="Trợ lý AI" style="flex: 1 1 340px; max-width: 400px; min-width: 300px; background: #FFFFFF; border-left: 1px solid #E5E9EC; display: flex; flex-direction: column; box-sizing: border-box">
     <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #E5E9EC">
       <div style="display: flex; align-items: center; gap: 10px">
-        <span style="width: 40px; height: 40px; border-radius: 20px; background: #0F766E; display: flex; align-items: center; justify-content: center; flex: none">
-          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0v3H8z" fill="#FFFFFF"></path><g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><path d="M9.5 16.5c-1 4-4 5-5.5 8"></path><path d="M13 17c0 4-2 6-2 10"></path><path d="M19 17c0 4 2 6 2 10"></path><path d="M22.5 16.5c1 4 4 5 5.5 8"></path></g><circle cx="13" cy="12.5" r="1.7" fill="#0F766E"></circle><circle cx="19" cy="12.5" r="1.7" fill="#0F766E"></circle></svg>
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #1D4ED8; display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0v3H8z" fill="#FFFFFF"></path><g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><path d="M9.5 16.5c-1 4-4 5-5.5 8"></path><path d="M13 17c0 4-2 6-2 10"></path><path d="M19 17c0 4 2 6 2 10"></path><path d="M22.5 16.5c1 4 4 5 5.5 8"></path></g><circle cx="13" cy="12.5" r="1.7" fill="#1D4ED8"></circle><circle cx="19" cy="12.5" r="1.7" fill="#1D4ED8"></circle></svg>
         </span>
         <strong style="font-size: 16px">Trợ lý AI</strong>
       </div>
@@ -924,7 +924,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
     <div style="padding: 12px 18px 18px; display: flex; gap: 8px; border-top: 1px solid #E5E9EC">
       <input value="{{asstInput}}" onChange="{{setAsstInput}}" aria-label="Câu hỏi cho trợ lý" placeholder="Hỏi trợ lý…" style="flex: 1; min-width: 0; height: 44px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 12px">
-      <button onClick="{{sendAsst}}" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Gửi</button>
+      <button onClick="{{sendAsst}}" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #1D4ED8; color: #FFFFFF; font-weight: 600">Gửi</button>
     </div>
   </aside>
 </sc-if>
@@ -1120,7 +1120,7 @@ class Component extends DCLogic {
     const navItems = allowed.map((n) => {
       const on = n.id === screen || (screen === 'post' && n.id === 'calendar');
       const badge = n.id === 'queue' ? pendingForMe.length : 0;
-      return { label: n[lang], badge, hasBadge: badge > 0, go: () => this.go(n.id), style: 'display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 0; font-size: 14px; font-weight: ' + (on ? '600' : '500') + '; background: ' + (on ? '#E6F4F1' : 'transparent') + '; color: ' + (on ? '#0F5F58' : '#3C4A53') };
+      return { label: n[lang], badge, hasBadge: badge > 0, go: () => this.go(n.id), style: 'display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 0; font-size: 14px; font-weight: ' + (on ? '600' : '500') + '; background: ' + (on ? '#E8EFFD' : 'transparent') + '; color: ' + (on ? '#1E3A8A' : '#3C4A53') };
     });
     const pm = (p) => this.postMeta(p, lang);
     const brandPosts = s.posts.filter((p) => s.brand === 'all' || p.brand === s.brand);
@@ -1145,7 +1145,7 @@ class Component extends DCLogic {
     let done = 0;
     if (s.briefStep >= 1) done = 1; if (s.briefStep >= 2) done = 2; if (np && np.checked) done = 3;
     if (np) { const order = { writing: done, pending_owner: 4, pending_legal: 5, approved: 7, published: 8 }; done = Math.max(done, order[np.status] || 0); }
-    const flowSteps = FLOW.map((label, i) => ({ n: i + 1, label, style: 'display: inline-flex; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (i < done ? 'background: #0F766E; color: #FFFFFF' : i === done ? 'background: #FFFFFF; color: #0F766E; border: 2px solid #0F766E' : 'background: #F1F5F9; color: #56626B') }));
+    const flowSteps = FLOW.map((label, i) => ({ n: i + 1, label, style: 'display: inline-flex; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (i < done ? 'background: #1D4ED8; color: #FFFFFF' : i === done ? 'background: #FFFFFF; color: #1D4ED8; border: 2px solid #1D4ED8' : 'background: #F1F5F9; color: #56626B') }));
 
     // calendar
     const vis = this.visiblePosts().map(pm);
@@ -1157,18 +1157,18 @@ class Component extends DCLogic {
       const label = d === 0 ? '30/11' : inMonth ? String(d) : (d - 31) + '/1';
       const today = d === 12;
       monthCells.push({ label, posts: inMonth ? byDay(d) : [], drop: (e) => { e.preventDefault(); if (inMonth) this.dropOn(d); },
-        style: 'min-height: 128px; padding: 6px; box-sizing: border-box; border-right: 1px solid #EEF1F3; border-bottom: 1px solid #EEF1F3; display: flex; flex-direction: column; gap: 4px; background: ' + (inMonth ? (today ? '#F0FDFA' : '#FFFFFF') : '#F8FAFB'),
-        numStyle: 'font-size: 12px; font-weight: 600; ' + (today ? 'color: #FFFFFF; background: #0F766E; border-radius: 10px; padding: 0 7px; align-self: flex-start' : 'color: ' + (inMonth ? '#3C4A53' : '#9AA7AF')) });
+        style: 'min-height: 128px; padding: 6px; box-sizing: border-box; border-right: 1px solid #EEF1F3; border-bottom: 1px solid #EEF1F3; display: flex; flex-direction: column; gap: 4px; background: ' + (inMonth ? (today ? '#EFF6FF' : '#FFFFFF') : '#F8FAFB'),
+        numStyle: 'font-size: 12px; font-weight: 600; ' + (today ? 'color: #FFFFFF; background: #1D4ED8; border-radius: 10px; padding: 0 7px; align-self: flex-start' : 'color: ' + (inMonth ? '#3C4A53' : '#9AA7AF')) });
     }
     const WD = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'];
-    const weekCells = WD.map((w, i) => { const d = s.weekStart + i; const ok = d <= 31; return { label: w + ' · ' + (ok ? d + '/12' : (d - 31) + '/1'), posts: ok ? byDay(d) : [], drop: (e) => { e.preventDefault(); if (ok) this.dropOn(d); }, style: 'min-height: 420px; min-width: 130px; background: ' + (d === 12 ? '#F0FDFA' : '#FFFFFF') + '; border: 1px solid #E5E9EC; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px' }; });
+    const weekCells = WD.map((w, i) => { const d = s.weekStart + i; const ok = d <= 31; return { label: w + ' · ' + (ok ? d + '/12' : (d - 31) + '/1'), posts: ok ? byDay(d) : [], drop: (e) => { e.preventDefault(); if (ok) this.dropOn(d); }, style: 'min-height: 420px; min-width: 130px; background: ' + (d === 12 ? '#EFF6FF' : '#FFFFFF') + '; border: 1px solid #E5E9EC; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px' }; });
     const legend = Object.keys(STATUS).map((k) => ({ label: STATUS[k][lang], style: chip(k, lang, false) }));
     const seg = (on) => 'height: 38px; padding: 0 14px; border: 0; font-weight: 600; background: ' + (on ? '#1B262E' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#3C4A53');
 
     // brief
     const BS = ['Dán brief', 'Chọn ý tưởng', 'Xem và sửa nháp'];
-    const briefSteps = BS.map((label, i) => ({ n: i + 1, label, style: 'padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (i <= s.briefStep ? 'background: #E6F4F1; color: #0F5F58' : 'background: #F1F5F9; color: #56626B') }));
-    const ideas = IDEAS.map((it, i) => Object.assign({}, it, { selected: s.ideaIdx === i, pick: () => this.setState({ ideaIdx: i }), style: 'text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #FFFFFF; border: 2px solid ' + (s.ideaIdx === i ? '#0F766E' : '#E5E9EC') + '; box-shadow: ' + (s.ideaIdx === i ? '0 0 0 3px #CCFBF1' : 'none') }));
+    const briefSteps = BS.map((label, i) => ({ n: i + 1, label, style: 'padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (i <= s.briefStep ? 'background: #E8EFFD; color: #1E3A8A' : 'background: #F1F5F9; color: #56626B') }));
+    const ideas = IDEAS.map((it, i) => Object.assign({}, it, { selected: s.ideaIdx === i, pick: () => this.setState({ ideaIdx: i }), style: 'text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #FFFFFF; border: 2px solid ' + (s.ideaIdx === i ? '#1D4ED8' : '#E5E9EC') + '; box-shadow: ' + (s.ideaIdx === i ? '0 0 0 3px #DBEAFE' : 'none') }));
     const drafts = [
       { label: 'Facebook', hint: 'Bài đăng Page', text: s.fbText, editing: s.editFb, viewing: !s.editFb, editLabel: s.editFb ? 'Xong' : 'Sửa', edit: () => this.setState({ editFb: !s.editFb }), change: (e) => this.setState({ fbText: e.target.value }), rewrite: () => this.setState({ fbText: s.fbText.indexOf(FB_HOOK) === 0 ? s.fbText.replace(FB_HOOK, FB_HOOK_ALT) : s.fbText.replace(FB_HOOK_ALT, FB_HOOK) }) },
       { label: 'TikTok', hint: 'Kịch bản video 30 giây', text: s.ttText, editing: s.editTt, viewing: !s.editTt, editLabel: s.editTt ? 'Xong' : 'Sửa', edit: () => this.setState({ editTt: !s.editTt }), change: (e) => this.setState({ ttText: e.target.value }), rewrite: () => this.setState({ ttText: s.ttText.indexOf(TT_HOOK) === 0 ? s.ttText.replace(TT_HOOK, TT_HOOK_ALT) : s.ttText.replace(TT_HOOK_ALT, TT_HOOK) }) }
@@ -1188,11 +1188,11 @@ class Component extends DCLogic {
     const canEdit = curRaw.id === 'new' && isOwnerOrAuthor && (curRaw.status === 'writing');
     const tabs = curRaw.ch === 'both' ? ['fb', 'tt'] : [curRaw.ch];
     const tab = tabs.indexOf(s.tab) >= 0 ? s.tab : tabs[0];
-    const chTabs = tabs.map((k) => ({ label: k === 'tt' ? 'TikTok' : 'Facebook', on: k === tab, pick: () => this.setState({ tab: k }), style: 'height: 42px; padding: 0 14px; border: 0; background: transparent; font-weight: 600; border-bottom: 3px solid ' + (k === tab ? '#0F766E' : 'transparent') + '; color: ' + (k === tab ? '#0F766E' : '#56626B') }));
+    const chTabs = tabs.map((k) => ({ label: k === 'tt' ? 'TikTok' : 'Facebook', on: k === tab, pick: () => this.setState({ tab: k }), style: 'height: 42px; padding: 0 14px; border: 0; background: transparent; font-weight: 600; border-bottom: 3px solid ' + (k === tab ? '#1D4ED8' : 'transparent') + '; color: ' + (k === tab ? '#1D4ED8' : '#56626B') }));
     const prod = PRODUCTS.find((p) => p.id === curRaw.prod);
     const curProd = prod ? { name: prod.name, xnqc: prod.xnqc, expLabel: prod.daysLeft === 999 ? 'Không cần giấy phép quảng cáo' : prod.daysLeft < 0 ? 'Giấy phép đã hết hạn ngày ' + prod.exp + ' – không được hẹn giờ đăng' : 'Còn hạn đến ' + prod.exp + ' (' + prod.daysLeft + ' ngày)', expStyle: 'align-self: flex-start; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; background: ' + (prod.daysLeft < 0 ? '#FEE2E2' : prod.daysLeft <= 30 ? '#FEF3C7' : '#ECFDF5') + '; color: ' + (prod.daysLeft < 0 ? '#991B1B' : prod.daysLeft <= 30 ? '#92400E' : '#065F46') } : { name: 'Chưa gắn sản phẩm', xnqc: '—', expLabel: 'Bài không nói về sản phẩm', expStyle: 'font-size: 13px; color: #56626B' };
     const stepState = (n) => { const st = curRaw.status; if (n === 1) return st === 'pending_owner' ? 'cur' : (['pending_legal', 'approved', 'published', 'failed'].indexOf(st) >= 0 ? 'done' : 'todo'); return st === 'pending_legal' ? 'cur' : (['approved', 'published', 'failed'].indexOf(st) >= 0 ? 'done' : 'todo'); };
-    const approvalSteps = [['Bước 1 · Trưởng phòng (Hà)', 1], ['Bước 2 · Pháp chế (Phúc)', 2]].map(([label, n]) => { const x = stepState(n); return { label, state: x === 'done' ? 'Đã duyệt' : x === 'cur' ? 'Đang chờ duyệt' : 'Chưa tới bước này', style: 'display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; border: 1px solid ' + (x === 'done' ? '#99F6E4' : x === 'cur' ? '#C4B5FD' : '#E5E9EC') + '; background: ' + (x === 'done' ? '#F0FDFA' : x === 'cur' ? '#F5F3FF' : '#FFFFFF') + '; color: ' + (x === 'done' ? '#0F5F58' : x === 'cur' ? '#5B21B6' : '#56626B') }; });
+    const approvalSteps = [['Bước 1 · Trưởng phòng (Hà)', 1], ['Bước 2 · Pháp chế (Phúc)', 2]].map(([label, n]) => { const x = stepState(n); return { label, state: x === 'done' ? 'Đã duyệt' : x === 'cur' ? 'Đang chờ duyệt' : 'Chưa tới bước này', style: 'display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; border: 1px solid ' + (x === 'done' ? '#BFDBFE' : x === 'cur' ? '#C4B5FD' : '#E5E9EC') + '; background: ' + (x === 'done' ? '#EFF6FF' : x === 'cur' ? '#F5F3FF' : '#FFFFFF') + '; color: ' + (x === 'done' ? '#1E3A8A' : x === 'cur' ? '#5B21B6' : '#56626B') }; });
     const submitDisabled = !curRaw.checked || hasRed;
     const dayOptions = []; for (let d = 1; d <= 31; d++) dayOptions.push({ v: String(d), label: d + '/12' });
 
@@ -1211,11 +1211,11 @@ class Component extends DCLogic {
 
     // assistant
     const suggestions = ['Tuần này còn bài nào chưa duyệt?', 'Chiến dịch nào tháng 11 có chi phí/lead thấp nhất?', 'Viết 5 ý tưởng TikTok cho máy massage M1'].map((q) => ({ q, ask: () => this.askAssistant(q) }));
-    const msgs = s.msgs.map((m) => ({ text: m.text, style: 'white-space: pre-line; font-size: 14px; line-height: 1.55; padding: 10px 12px; border-radius: 12px; max-width: 92%; ' + (m.who === 'me' ? 'align-self: flex-end; background: #0F766E; color: #FFFFFF' : 'align-self: flex-start; background: #F1F5F9; color: #1B262E') }));
+    const msgs = s.msgs.map((m) => ({ text: m.text, style: 'white-space: pre-line; font-size: 14px; line-height: 1.55; padding: 10px 12px; border-radius: 12px; max-width: 92%; ' + (m.who === 'me' ? 'align-self: flex-end; background: #1D4ED8; color: #FFFFFF' : 'align-self: flex-start; background: #F1F5F9; color: #1B262E') }));
 
     // campaigns
     const campList = Object.keys(CAMPS).map((k) => Object.assign({ id: k }, CAMPS[k])).filter((c) => s.brand === 'all' || c.brand === s.brand);
-    const campRows = campList.map((c) => ({ name: c.name, brandName: BRANDS[c.brand], aud: c.aud, ch: c.ch, start: c.start, end: c.end, budgetF: fmt(c.budget), spendF: fmt(c.spend), leads: c.leads, orders: c.orders, cplF: c.leads ? fmt(Math.round(c.spend / c.leads)) : 'Chưa chạy', pick: () => this.setState({ campSel: c.id }), rowStyle: c.id === s.campSel ? 'background: #F0FDFA' : '' }));
+    const campRows = campList.map((c) => ({ name: c.name, brandName: BRANDS[c.brand], aud: c.aud, ch: c.ch, start: c.start, end: c.end, budgetF: fmt(c.budget), spendF: fmt(c.spend), leads: c.leads, orders: c.orders, cplF: c.leads ? fmt(Math.round(c.spend / c.leads)) : 'Chưa chạy', pick: () => this.setState({ campSel: c.id }), rowStyle: c.id === s.campSel ? 'background: #EFF6FF' : '' }));
     const cs = CAMPS[s.campSel] ? Object.assign({ id: s.campSel }, CAMPS[s.campSel]) : null;
     const camp = cs ? { name: cs.name, goal: cs.goal, ownerName: PEOPLE[cs.owner].name, start: cs.start, end: cs.end,
       kpis: [{ label: 'Ngân sách', value: fmt(cs.budget), sub: 'Đã chi ' + Math.round(cs.spend * 100 / cs.budget) + '%' }, { label: 'Đã chi', value: fmt(cs.spend), sub: 'đến 12/12' }, { label: 'Lượt tiếp cận', value: cs.reach.toLocaleString('vi-VN'), sub: cs.ch }, { label: 'Lead', value: String(cs.leads), sub: 'Chi phí/lead ' + (cs.leads ? fmt(Math.round(cs.spend / cs.leads)) : '—') }, { label: 'Đơn chốt', value: String(cs.orders), sub: 'Tỉ lệ chốt ' + (cs.leads ? (cs.orders * 100 / cs.leads).toFixed(1).replace('.', ',') + '%' : '—') }],
@@ -1223,7 +1223,7 @@ class Component extends DCLogic {
 
     // leads
     const leadsB = s.leads.filter((l) => (s.brand === 'all' || CAMPS[l.camp].brand === s.brand) && (s.leadCamp === 'all' || l.camp === s.leadCamp) && (s.role !== 'sales' || l.sales === meId || l.sales === ''));
-    const leadTabs = [['all', 'Tất cả']].concat(Object.keys(LEAD_ST).map((k) => [k, LEAD_ST[k].vi])).map(([k, label]) => ({ label, count: k === 'all' ? leadsB.length : leadsB.filter((l) => l.status === k).length, on: s.leadTab === k, pick: () => this.setState({ leadTab: k }), style: 'height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid ' + (s.leadTab === k ? '#0F766E' : '#CDD5DA') + '; background: ' + (s.leadTab === k ? '#0F766E' : '#FFFFFF') + '; color: ' + (s.leadTab === k ? '#FFFFFF' : '#3C4A53') }));
+    const leadTabs = [['all', 'Tất cả']].concat(Object.keys(LEAD_ST).map((k) => [k, LEAD_ST[k].vi])).map(([k, label]) => ({ label, count: k === 'all' ? leadsB.length : leadsB.filter((l) => l.status === k).length, on: s.leadTab === k, pick: () => this.setState({ leadTab: k }), style: 'height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid ' + (s.leadTab === k ? '#1D4ED8' : '#CDD5DA') + '; background: ' + (s.leadTab === k ? '#1D4ED8' : '#FFFFFF') + '; color: ' + (s.leadTab === k ? '#FFFFFF' : '#3C4A53') }));
     const updLead = (id, fn) => this.setState({ leads: this.state.leads.map((l) => (l.id === id ? fn(Object.assign({}, l)) : l)) });
     const leadRows = leadsB.filter((l) => s.leadTab === 'all' || l.status === s.leadTab).map((l) => Object.assign({}, l, {
       campName: CAMPS[l.camp].name, valueF: l.value ? fmt(l.value) : '—',
@@ -1239,12 +1239,12 @@ class Component extends DCLogic {
     const reportKpis = [{ label: 'Tổng chi phí', value: fmt(totSpend) }, { label: 'Lượt tiếp cận', value: totReach.toLocaleString('vi-VN') }, { label: 'Lead', value: String(totLeads) }, { label: 'Chi phí/lead', value: totLeads ? fmt(Math.round(totSpend / totLeads)) : '—' }, { label: 'Tỉ lệ chốt', value: totLeads ? (totOrders * 100 / totLeads).toFixed(1).replace('.', ',') + '%' : '—' }];
     const ran = campList.filter((c) => c.leads > 0);
     const maxCpl = Math.max.apply(null, ran.map((c) => c.spend / c.leads).concat([1]));
-    const cplBars = ran.map((c) => ({ name: c.name, cpl: c.spend / c.leads })).sort((a, b) => a.cpl - b.cpl).map((b) => ({ name: b.name, cplF: fmt(Math.round(b.cpl)), barStyle: 'height: 12px; border-radius: 6px; background: #0F766E; width: ' + Math.max(4, Math.round(b.cpl * 100 / maxCpl)) + '%' }));
+    const cplBars = ran.map((c) => ({ name: c.name, cpl: c.spend / c.leads })).sort((a, b) => a.cpl - b.cpl).map((b) => ({ name: b.name, cplF: fmt(Math.round(b.cpl)), barStyle: 'height: 12px; border-radius: 6px; background: #1D4ED8; width: ' + Math.max(4, Math.round(b.cpl * 100 / maxCpl)) + '%' }));
     const maxRate = Math.max.apply(null, ran.map((c) => c.orders / c.leads).concat([0.01]));
     const winBars = ran.map((c) => ({ name: c.name, r: c.orders / c.leads })).sort((a, b) => b.r - a.r).map((b) => ({ name: b.name, rateF: (b.r * 100).toFixed(1).replace('.', ',') + '%', barStyle: 'height: 12px; border-radius: 6px; background: #C2410C; width: ' + Math.max(4, Math.round(b.r * 100 / maxRate)) + '%' }));
 
     // assets
-    const assetTabs = [['all', 'Tất cả']].concat(Object.keys(ASSET_KIND).map((k) => [k, ASSET_KIND[k].vi])).map(([k, label]) => ({ label, on: s.assetTab === k, pick: () => this.setState({ assetTab: k }), style: 'height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid ' + (s.assetTab === k ? '#0F766E' : '#CDD5DA') + '; background: ' + (s.assetTab === k ? '#0F766E' : '#FFFFFF') + '; color: ' + (s.assetTab === k ? '#FFFFFF' : '#3C4A53') }));
+    const assetTabs = [['all', 'Tất cả']].concat(Object.keys(ASSET_KIND).map((k) => [k, ASSET_KIND[k].vi])).map(([k, label]) => ({ label, on: s.assetTab === k, pick: () => this.setState({ assetTab: k }), style: 'height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid ' + (s.assetTab === k ? '#1D4ED8' : '#CDD5DA') + '; background: ' + (s.assetTab === k ? '#1D4ED8' : '#FFFFFF') + '; color: ' + (s.assetTab === k ? '#FFFFFF' : '#3C4A53') }));
     const assetItems = ASSETS.filter((a) => (s.brand === 'all' || a.brand === s.brand) && (s.assetTab === 'all' || a.kind === s.assetTab)).map((a) => Object.assign({}, a, { brandName: BRANDS[a.brand], kindLabel: ASSET_KIND[a.kind].vi, thumbStyle: 'height: 120px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; background: ' + ASSET_KIND[a.kind].bg + '; color: ' + ASSET_KIND[a.kind].fg }));
 
     // products
@@ -1254,7 +1254,7 @@ class Component extends DCLogic {
     const sp = PRODUCTS.find((p) => p.id === s.prodSel) || PRODUCTS[0];
 
     // settings
-    const setTabs = [['brands', 'Thương hiệu'], ['channels', 'Kênh đăng'], ['members', 'Thành viên & vai trò'], ['windsor', 'Kết nối Windsor.ai']].map(([k, label]) => ({ label, on: s.setTab === k, pick: () => this.setState({ setTab: k }), style: 'height: 44px; padding: 0 14px; border: 0; background: transparent; font-weight: 600; border-bottom: 3px solid ' + (s.setTab === k ? '#0F766E' : 'transparent') + '; color: ' + (s.setTab === k ? '#0F766E' : '#56626B') }));
+    const setTabs = [['brands', 'Thương hiệu'], ['channels', 'Kênh đăng'], ['members', 'Thành viên & vai trò'], ['windsor', 'Kết nối Windsor.ai']].map(([k, label]) => ({ label, on: s.setTab === k, pick: () => this.setState({ setTab: k }), style: 'height: 44px; padding: 0 14px; border: 0; background: transparent; font-weight: 600; border-bottom: 3px solid ' + (s.setTab === k ? '#1D4ED8' : 'transparent') + '; color: ' + (s.setTab === k ? '#1D4ED8' : '#56626B') }));
 
     const screenTitle = (NAV.find((n) => n.id === screen) || NAV[0])[lang];
     return {
@@ -1279,7 +1279,7 @@ class Component extends DCLogic {
       legend, weekdays: WD, monthCells, weekCells, allowDrop: (e) => e.preventDefault(),
       briefSteps, briefText: s.briefText, setBriefText: (e) => this.setState({ briefText: e.target.value }), briefBrand: s.briefBrand, setBriefBrand: (e) => this.setState({ briefBrand: e.target.value }),
       genIdeas: () => this.setState({ briefStep: Math.max(1, s.briefStep) }), showIdeas: s.briefStep >= 1, ideas, noIdea: s.ideaIdx === null,
-      draftBtnStyle: 'height: 44px; padding: 0 18px; border-radius: 10px; border: 0; font-weight: 600; background: ' + (s.ideaIdx === null ? '#CDD5DA' : '#0F766E') + '; color: ' + (s.ideaIdx === null ? '#3C4A53' : '#FFFFFF'),
+      draftBtnStyle: 'height: 44px; padding: 0 18px; border-radius: 10px; border: 0; font-weight: 600; background: ' + (s.ideaIdx === null ? '#CDD5DA' : '#1D4ED8') + '; color: ' + (s.ideaIdx === null ? '#3C4A53' : '#FFFFFF'),
       genDrafts: () => { if (s.ideaIdx !== null) this.setState({ briefStep: 2, fbText: FB_DRAFT, ttText: TT_DRAFT }); },
       showDrafts: s.briefStep >= 2, ideaTitle: s.ideaIdx !== null ? IDEAS[s.ideaIdx].title : '', drafts,
       saveDraft: () => {
@@ -1294,7 +1294,7 @@ class Component extends DCLogic {
       runCheck: () => { this.updPost(curRaw.id, (p) => { p.checked = true; return p; }); this.setState({ toast: '' }); },
       canSubmit: curRaw.status === 'writing' && isOwnerOrAuthor, submitDisabled,
       submitHint: !curRaw.checked ? 'Cần chạy soát AI trước khi gửi duyệt.' : hasRed ? 'Còn cảnh báo nghiêm trọng, hãy sửa trước khi gửi.' : 'Bài sẽ tới Trưởng phòng duyệt, sau đó tới Pháp chế.',
-      submitStyle: 'height: 46px; border-radius: 10px; border: 0; font-weight: 600; background: ' + (submitDisabled ? '#CDD5DA' : '#0F766E') + '; color: ' + (submitDisabled ? '#3C4A53' : '#FFFFFF'),
+      submitStyle: 'height: 46px; border-radius: 10px; border: 0; font-weight: 600; background: ' + (submitDisabled ? '#CDD5DA' : '#1D4ED8') + '; color: ' + (submitDisabled ? '#3C4A53' : '#FFFFFF'),
       submitPost: () => { if (submitDisabled) return; this.updPost(curRaw.id, (p) => { p.status = 'pending_owner'; p.history = p.history.concat([H(me.short, 'Gửi duyệt', '12/12 09:50')]); return p; }); this.setState({ toast: 'Đã gửi duyệt. Bài đang chờ Trưởng phòng duyệt.' }); },
       canApproveHere: (s.role === 'owner' && curRaw.status === 'pending_owner') || (s.role === 'legal' && curRaw.status === 'pending_legal'),
       canSimPublish: curRaw.status === 'approved' && s.role !== 'sales',
