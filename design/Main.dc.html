@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trợ lý Marketing AI – ứng dụng</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F8F9}
+a{color:#0F766E}a:hover{color:#115E59}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #99F6E4;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid #E5E9EC;padding:12px 14px;text-align:left;vertical-align:middle}
+.t th{background:#F8FAFB;font-size:13px;color:#56626B;font-weight:600}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B262E; font-size: 15px; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<!-- SIDEBAR -->
+<nav aria-label="Menu chính" style="flex: 1 1 232px; max-width: 260px; min-width: 220px; background: #FFFFFF; border-right: 1px solid #E5E9EC; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px">
+    <div style="width: 36px; height: 36px; border-radius: 10px; background: #0F766E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">AI</div>
+    <div style="display: flex; flex-direction: column">
+      <strong style="font-size: 15px; line-height: 1.2">Trợ lý Marketing</strong>
+      <span style="font-size: 12px; color: #56626B">Phòng MKT</span>
+    </div>
+  </div>
+  <sc-for list="{{navItems}}" as="n" hint-placeholder-count="8">
+    <button onClick="{{n.go}}" style="{{n.style}}">
+      <span>{{n.label}}</span>
+      <sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">{{n.badge}}</span></sc-if>
+    </button>
+  </sc-for>
+  <div style="margin-top: auto; padding: 14px 8px 0; border-top: 1px solid #E5E9EC; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #56626B">
+    <a href="Login.dc.html">Màn hình đăng nhập</a>
+    <a href="LeadForm.dc.html">Form lead công khai</a>
+  </div>
+</nav>
+
+<!-- MAIN COLUMN -->
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <!-- TOPBAR -->
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E5E9EC; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #56626B">{{t.brand}}
+      <select value="{{brand}}" onChange="{{setBrand}}" style="height: 40px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-size: 14px; font-weight: 600; color: #1B262E">
+        <option value="all">{{t.allBrands}}</option>
+        <option value="m">Mytocel MSK Việt Nam</option>
+        <option value="l">Linhtech Solution</option>
+      </select>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #56626B">{{t.viewAs}}
+      <select value="{{role}}" onChange="{{setRole}}" style="height: 40px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFBEB; font-size: 14px; color: #1B262E">
+        <option value="owner">Trưởng phòng – Hà</option>
+        <option value="member">Nhân viên MKT – Minh</option>
+        <option value="legal">Pháp chế – Phúc</option>
+        <option value="sales">Sales – Nam</option>
+      </select>
+    </label>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 10px">
+      <div role="group" aria-label="Ngôn ngữ" style="display: flex; border: 1px solid #CDD5DA; border-radius: 8px; overflow: hidden">
+        <button onClick="{{setVi}}" aria-pressed="{{isVi}}" style="{{viStyle}}">VI</button>
+        <button onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">EN</button>
+      </div>
+      <button onClick="{{toggleAsst}}" aria-expanded="{{asstOpen}}" style="height: 52px; padding: 0 20px 0 6px; border-radius: 26px; border: 0; background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 0 4px #CCFBF1, 0 6px 16px rgba(15, 118, 110, 0.35)">
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0v3H8z" fill="#0F766E"></path><g fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"><path d="M9.5 16.5c-1 4-4 5-5.5 8"></path><path d="M13 17c0 4-2 6-2 10"></path><path d="M19 17c0 4 2 6 2 10"></path><path d="M22.5 16.5c1 4 4 5 5.5 8"></path></g><circle cx="13" cy="12.5" r="1.7" fill="#FFFFFF"></circle><circle cx="19" cy="12.5" r="1.7" fill="#FFFFFF"></circle></svg>
+        </span>
+        {{t.assistant}}
+      </button>
+      <div title="{{me.name}}" style="width: 40px; height: 40px; border-radius: 20px; background: #E6F4F1; color: #0F766E; font-weight: 700; display: flex; align-items: center; justify-content: center">{{me.initial}}</div>
+    </div>
+  </header>
+
+  <main style="padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1320px; width: 100%; box-sizing: border-box">
+    <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46">
+        <span style="flex: 1">{{toast}}</span>
+        <button onClick="{{closeToast}}" aria-label="Đóng thông báo" style="border: 0; background: transparent; color: #065F46; font-weight: 600; height: 32px">Đóng</button>
+      </div>
+    </sc-if>
+
+    <!-- ============ HOME ============ -->
+    <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; justify-content: space-between">
+          <div>
+            <h1 style="margin: 0; font-size: 26px; line-height: 1.25">Chào {{me.short}}, đây là việc của bạn hôm nay</h1>
+            <p style="margin: 4px 0 0; color: #56626B">Thứ Bảy, 12/12/2026 · {{brandName}}</p>
+          </div>
+          <button onClick="{{goBrief}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Dán brief, AI lên bài</button>
+        </div>
+
+        <section aria-label="Hướng dẫn bấm thử" style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+          <strong style="font-size: 14px">Bấm thử luồng một bài đăng</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{flowSteps}}" as="s" hint-placeholder-count="8">
+              <span style="{{s.style}}">{{s.n}}. {{s.label}}</span>
+            </sc-for>
+          </div>
+          <span style="font-size: 13px; color: #56626B">Mẹo: đổi ô "Xem với vai trò" ở trên cùng để duyệt bằng vai trò Trưởng phòng, rồi Pháp chế.</span>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+          <sc-for list="{{homeCards}}" as="c" hint-placeholder-count="5">
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                <h2 style="margin: 0; font-size: 16px">{{c.title}}</h2>
+                <span style="{{c.countStyle}}">{{c.count}}</span>
+              </div>
+              <sc-if value="{{c.empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #56626B; font-size: 14px">{{c.emptyText}}</p></sc-if>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <sc-for list="{{c.items}}" as="it" hint-placeholder-count="2">
+                  <button onClick="{{it.open}}" style="text-align: left; border: 1px solid #E5E9EC; background: #FFFFFF; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+                    <span style="font-weight: 600; font-size: 14px; line-height: 1.35">{{it.title}}</span>
+                    <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: #56626B">
+                      <span style="{{it.chipStyle}}">{{it.statusLabel}}</span>
+                      <span>{{it.meta}}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </section>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ CALENDAR ============ -->
+    <sc-if value="{{isCalendar}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between">
+          <h1 style="margin: 0; font-size: 26px">Lịch nội dung · {{calTitle}}</h1>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <sc-if value="{{isWeek}}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{prevWeek}}" aria-label="Tuần trước" style="height: 40px; width: 40px; border: 1px solid #CDD5DA; border-radius: 8px; background: #FFFFFF">‹</button>
+              <button onClick="{{nextWeek}}" aria-label="Tuần sau" style="height: 40px; width: 40px; border: 1px solid #CDD5DA; border-radius: 8px; background: #FFFFFF">›</button>
+            </sc-if>
+            <div role="group" aria-label="Kiểu xem" style="display: flex; border: 1px solid #CDD5DA; border-radius: 8px; overflow: hidden">
+              <button onClick="{{viewMonth}}" style="{{monthBtnStyle}}">Tháng</button>
+              <button onClick="{{viewWeek}}" style="{{weekBtnStyle}}">Tuần</button>
+            </div>
+            <button onClick="{{goBrief}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Bài mới</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #56626B">Kênh
+            <select value="{{fCh}}" onChange="{{setFCh}}" style="height: 38px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 8px; background: #FFFFFF">
+              <option value="all">Tất cả</option><option value="fb">Facebook</option><option value="tt">TikTok</option>
+            </select>
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #56626B">Người phụ trách
+            <select value="{{fOwner}}" onChange="{{setFOwner}}" style="height: 38px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 8px; background: #FFFFFF">
+              <option value="all">Tất cả</option><option value="ha">Hà</option><option value="minh">Minh</option><option value="trang">Trang</option>
+            </select>
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #56626B">Chiến dịch
+            <select value="{{fCamp}}" onChange="{{setFCamp}}" style="height: 38px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 8px; background: #FFFFFF">
+              <option value="all">Tất cả</option><option value="c1">Cuối năm – Bệnh viện</option><option value="c3">TikTok thoái hoá cột sống</option><option value="c4">Webinar AI y tế</option><option value="c5">Văn phòng khoẻ lưng</option>
+            </select>
+          </label>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto">
+            <sc-for list="{{legend}}" as="lg" hint-placeholder-count="7"><span style="{{lg.style}}">{{lg.label}}</span></sc-for>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #56626B">Kéo thẻ bài sang ngày khác để đổi ngày đăng. Chỉ đổi ngày thì bài vẫn giữ trạng thái duyệt.</p>
+
+        <sc-if value="{{isMonth}}" hint-placeholder-val="{{ true }}">
+          <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow: hidden">
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #F8FAFB; border-bottom: 1px solid #E5E9EC">
+              <sc-for list="{{weekdays}}" as="wd" hint-placeholder-count="7"><div style="padding: 8px 10px; font-size: 13px; font-weight: 600; color: #56626B">{{wd}}</div></sc-for>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+              <sc-for list="{{monthCells}}" as="cell" hint-placeholder-count="35">
+                <div onDragOver="{{allowDrop}}" onDrop="{{cell.drop}}" style="{{cell.style}}">
+                  <span style="{{cell.numStyle}}">{{cell.label}}</span>
+                  <sc-for list="{{cell.posts}}" as="p" hint-placeholder-count="1">
+                    <button draggable="true" onDragStart="{{p.dragStart}}" onClick="{{p.open}}" style="{{p.cardStyle}}">
+                      <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600">
+                        <span style="{{p.dotStyle}}"></span>{{p.chLabel}} · {{p.time}}
+                      </span>
+                      <span style="font-size: 12px; line-height: 1.3; color: #1B262E; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{p.title}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isWeek}}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; overflow-x: auto">
+            <sc-for list="{{weekCells}}" as="cell" hint-placeholder-count="7">
+              <div onDragOver="{{allowDrop}}" onDrop="{{cell.drop}}" style="{{cell.style}}">
+                <span style="font-size: 13px; font-weight: 600; color: #56626B">{{cell.label}}</span>
+                <sc-for list="{{cell.posts}}" as="p" hint-placeholder-count="2">
+                  <button draggable="true" onDragStart="{{p.dragStart}}" onClick="{{p.open}}" style="{{p.cardStyle}}">
+                    <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600"><span style="{{p.dotStyle}}"></span>{{p.chLabel}} · {{p.time}}</span>
+                    <span style="font-size: 13px; line-height: 1.35; color: #1B262E">{{p.title}}</span>
+                    <span style="font-size: 12px; color: #56626B">{{p.statusLabel}} · {{p.ownerShort}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ============ BRIEF ============ -->
+    <sc-if value="{{isBrief}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h1 style="margin: 0; font-size: 26px">Dán brief, AI lên bài</h1>
+          <p style="margin: 4px 0 0; color: #56626B">Dán đoạn chat Zalo, ghi chú họp hay thông tin sản phẩm. Chưa bấm "Lưu thành bài" thì chưa có gì được lưu.</p>
+        </div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{briefSteps}}" as="b" hint-placeholder-count="3"><li style="{{b.style}}">{{b.n}}. {{b.label}}</li></sc-for>
+        </ol>
+
+        <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Thương hiệu
+              <select value="{{briefBrand}}" onChange="{{setBriefBrand}}" style="height: 42px; min-width: 240px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-weight: 400">
+                <option value="m">Mytocel MSK Việt Nam</option><option value="l">Linhtech Solution</option>
+              </select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Sản phẩm
+              <select style="height: 42px; min-width: 260px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-weight: 400">
+                <option>Máy massage trị liệu M1</option><option>Đai nhiệt hồng ngoại cột sống</option><option>Máy đo huyết áp BP-200</option>
+              </select>
+            </label>
+            <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px">
+              <legend style="font-size: 13px; font-weight: 600; padding: 0 0 6px">Kênh</legend>
+              <div style="display: flex; gap: 14px; height: 42px; align-items: center">
+                <label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px"> Facebook</label>
+                <label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px"> TikTok</label>
+              </div>
+            </fieldset>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Nội dung brief
+            <textarea value="{{briefText}}" onChange="{{setBriefText}}" rows="7" style="border: 1px solid #CDD5DA; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 400; line-height: 1.55; resize: vertical; background: #FBFCFC"></textarea>
+          </label>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button onClick="{{genIdeas}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">AI đề xuất ý tưởng</button>
+            <span style="align-self: center; font-size: 13px; color: #56626B">AI dùng giọng văn của thương hiệu và danh sách từ cấm trong Cài đặt.</span>
+          </div>
+        </section>
+
+        <sc-if value="{{showIdeas}}" hint-placeholder-val="{{ false }}">
+          <section style="display: flex; flex-direction: column; gap: 12px">
+            <h2 style="margin: 0; font-size: 18px">AI đề xuất 4 ý tưởng · chọn 1 để viết nháp</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+              <sc-for list="{{ideas}}" as="idea" hint-placeholder-count="4">
+                <button onClick="{{idea.pick}}" aria-pressed="{{idea.selected}}" style="{{idea.style}}">
+                  <span style="font-size: 12px; font-weight: 600; color: #0F766E">{{idea.angle}}</span>
+                  <span style="font-weight: 600; font-size: 15px; line-height: 1.35">{{idea.title}}</span>
+                  <span style="font-size: 13px; color: #56626B">{{idea.desc}}</span>
+                </button>
+              </sc-for>
+            </div>
+            <div>
+              <button onClick="{{genDrafts}}" disabled="{{noIdea}}" style="{{draftBtnStyle}}">AI viết nháp Facebook + TikTok</button>
+            </div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{showDrafts}}" hint-placeholder-val="{{ false }}">
+          <section style="display: flex; flex-direction: column; gap: 12px">
+            <h2 style="margin: 0; font-size: 18px">Nháp: {{ideaTitle}}</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px">
+              <sc-for list="{{drafts}}" as="d" hint-placeholder-count="2">
+                <article style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+                  <div style="display: flex; align-items: center; justify-content: space-between">
+                    <strong>{{d.label}}</strong>
+                    <span style="font-size: 12px; color: #56626B">{{d.hint}}</span>
+                  </div>
+                  <sc-if value="{{d.editing}}" hint-placeholder-val="{{ false }}">
+                    <textarea value="{{d.text}}" onChange="{{d.change}}" rows="10" aria-label="Sửa nháp" style="border: 1px solid #0F766E; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.55; resize: vertical"></textarea>
+                  </sc-if>
+                  <sc-if value="{{d.viewing}}" hint-placeholder-val="{{ true }}">
+                    <div style="white-space: pre-line; font-size: 14px; line-height: 1.6; background: #FBFCFC; border: 1px solid #EEF1F3; border-radius: 10px; padding: 12px">{{d.text}}</div>
+                  </sc-if>
+                  <div style="display: flex; gap: 8px">
+                    <button onClick="{{d.edit}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600">{{d.editLabel}}</button>
+                    <button onClick="{{d.rewrite}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600">Viết lại</button>
+                  </div>
+                </article>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 14px 16px">
+              <span style="flex: 1 1 300px; font-size: 14px; color: #78350F">Nháp chưa được lưu. Bấm "Lưu thành bài" để đưa vào lịch (trạng thái Đang viết), sau đó chạy soát AI và gửi duyệt.</span>
+              <button onClick="{{saveDraft}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Lưu thành bài</button>
+            </div>
+          </section>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ============ POST DETAIL ============ -->
+    <sc-if value="{{isPost}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <button onClick="{{goCalendar}}" style="align-self: flex-start; border: 0; background: transparent; color: #0F766E; font-weight: 600; height: 36px; padding: 0">‹ Về lịch nội dung</button>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <h1 style="margin: 0; font-size: 24px; line-height: 1.3; flex: 1 1 400px">{{cur.title}}</h1>
+          <span style="{{cur.chipStyleLg}}">{{cur.statusLabel}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+          <!-- left -->
+          <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+              <div role="tablist" style="display: flex; gap: 6px; border-bottom: 1px solid #E5E9EC">
+                <sc-for list="{{chTabs}}" as="tb" hint-placeholder-count="2">
+                  <button role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button>
+                </sc-for>
+              </div>
+              <div style="white-space: pre-line; font-size: 15px; line-height: 1.65">{{curText}}</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <sc-for list="{{attachments}}" as="at" hint-placeholder-count="2">
+                  <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #E5E9EC; border-radius: 10px; padding: 8px 12px; font-size: 13px">
+                    <span style="width: 34px; height: 34px; border-radius: 8px; background: #E6F4F1; color: #0F766E; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{at.kind}}</span>
+                    <span>{{at.name}}</span>
+                  </div>
+                </sc-for>
+                <button style="height: 52px; padding: 0 14px; border-radius: 10px; border: 1px dashed #9AA7AF; background: #FFFFFF; color: #3C4A53; font-size: 13px">+ Đính kèm từ kho tài sản</button>
+              </div>
+              <sc-if value="{{cur.hasLink}}" hint-placeholder-val="{{ false }}">
+                <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #14532D">Đã đăng lúc {{cur.time}} ngày {{cur.day}}/12 · Link bài: <a href="https://www.facebook.com/" style="color: #15803D; font-weight: 600">{{cur.link}}</a></div>
+              </sc-if>
+              <sc-if value="{{cur.isFailed}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #7F1D1D">
+                  <span style="flex: 1 1 260px">Đăng lỗi: {{cur.error}}</span>
+                  <button onClick="{{retryPublish}}" style="height: 38px; padding: 0 14px; border-radius: 8px; border: 0; background: #B91C1C; color: #FFFFFF; font-weight: 600">Thử đăng lại</button>
+                </div>
+              </sc-if>
+            </section>
+
+            <!-- AI check -->
+            <section aria-label="Kết quả soát AI" style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between">
+                <h2 style="margin: 0; font-size: 17px">Kết quả soát AI</h2>
+                <sc-if value="{{canEdit}}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{runCheck}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #0F766E; background: #F0FDFA; color: #0F766E; font-weight: 600">{{checkBtnLabel}}</button>
+                </sc-if>
+              </div>
+              <sc-if value="{{notChecked}}" hint-placeholder-val="{{ true }}">
+                <p style="margin: 0; color: #56626B; font-size: 14px">Chưa soát. Bài phải được soát chính tả, giọng văn và luật quảng cáo y tế trước khi gửi duyệt.</p>
+              </sc-if>
+              <sc-if value="{{checkedClean}}" hint-placeholder-val="{{ false }}">
+                <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 12px 14px; color: #14532D; font-size: 14px">Không còn cảnh báo. Bài đã sẵn sàng gửi duyệt.</div>
+              </sc-if>
+              <sc-for list="{{warnings}}" as="w" hint-placeholder-count="3">
+                <div style="{{w.boxStyle}}">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                    <span style="{{w.tagStyle}}">{{w.levelLabel}}</span>
+                    <strong style="font-size: 14px">{{w.type}}</strong>
+                    <span style="font-size: 12px; color: #56626B">· {{w.chLabel}}</span>
+                  </div>
+                  <div style="font-size: 14px">Câu bị cảnh báo: <mark style="background: #FEF08A; padding: 0 3px">{{w.quote}}</mark></div>
+                  <div style="font-size: 13px; color: #3C4A53">{{w.why}}</div>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+                    <span style="font-size: 13px; flex: 1 1 260px">Gợi ý: <strong>{{w.fixLabel}}</strong></span>
+                    <button onClick="{{w.apply}}" style="height: 38px; padding: 0 14px; border-radius: 8px; border: 0; background: #1B262E; color: #FFFFFF; font-weight: 600; font-size: 13px">Áp dụng gợi ý</button>
+                  </div>
+                </div>
+              </sc-for>
+              <p style="margin: 0; font-size: 12px; color: #56626B">AI chỉ hỗ trợ soát. Người chịu trách nhiệm cuối cùng về nội dung là bộ phận Pháp chế.</p>
+            </section>
+          </div>
+
+          <!-- right -->
+          <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+              <sc-if value="{{canSubmit}}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{submitPost}}" disabled="{{submitDisabled}}" style="{{submitStyle}}">Gửi duyệt</button>
+                <span style="font-size: 12px; color: #56626B">{{submitHint}}</span>
+              </sc-if>
+              <sc-if value="{{canApproveHere}}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{goQueue}}" style="height: 46px; border-radius: 10px; border: 0; background: #6D28D9; color: #FFFFFF; font-weight: 600">Mở hàng chờ duyệt</button>
+              </sc-if>
+              <sc-if value="{{canSimPublish}}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{simPublish}}" style="height: 46px; border-radius: 10px; border: 1px solid #15803D; background: #F0FDF4; color: #15803D; font-weight: 600">Mô phỏng: đã đến giờ đăng</button>
+                <span style="font-size: 12px; color: #56626B">Trong app thật, bộ hẹn giờ tự đăng qua Windsor.ai đúng {{cur.time}} ngày {{cur.day}}/12.</span>
+              </sc-if>
+              <dl style="margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px 12px; font-size: 14px">
+                <dt style="color: #56626B">Thương hiệu</dt><dd style="margin: 0; font-weight: 600">{{cur.brandName}}</dd>
+                <dt style="color: #56626B">Kênh</dt><dd style="margin: 0">{{cur.chFull}}</dd>
+                <dt style="color: #56626B">Phụ trách</dt><dd style="margin: 0">{{cur.ownerName}}</dd>
+                <dt style="color: #56626B">Chiến dịch</dt><dd style="margin: 0">{{cur.campName}}</dd>
+                <dt style="color: #56626B">Giờ đăng</dt>
+                <dd style="margin: 0; display: flex; gap: 8px; align-items: center">
+                  <select value="{{cur.dayStr}}" onChange="{{setCurDay}}" aria-label="Ngày đăng" style="height: 36px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 6px; background: #FFFFFF">
+                    <sc-for list="{{dayOptions}}" as="o" hint-placeholder-count="31"><option value="{{o.v}}">{{o.label}}</option></sc-for>
+                  </select>
+                  <span>{{cur.time}}</span>
+                </dd>
+              </dl>
+            </section>
+
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+              <h2 style="margin: 0; font-size: 16px">Sản phẩm &amp; giấy phép</h2>
+              <div style="font-weight: 600; font-size: 14px">{{curProd.name}}</div>
+              <div style="font-size: 13px; color: #3C4A53">Số XNQC: {{curProd.xnqc}}</div>
+              <span style="{{curProd.expStyle}}">{{curProd.expLabel}}</span>
+            </section>
+
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+              <h2 style="margin: 0; font-size: 16px">Duyệt 2 bước</h2>
+              <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+                <sc-for list="{{approvalSteps}}" as="as" hint-placeholder-count="2">
+                  <li style="{{as.style}}"><strong style="font-size: 14px">{{as.label}}</strong><span style="font-size: 13px">{{as.state}}</span></li>
+                </sc-for>
+              </ol>
+              <h3 style="margin: 4px 0 0; font-size: 14px">Lịch sử</h3>
+              <sc-if value="{{noHistory}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #56626B">Chưa có thao tác duyệt nào.</p></sc-if>
+              <ul style="margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+                <sc-for list="{{cur.history}}" as="h" hint-placeholder-count="2"><li><strong>{{h.who}}</strong> · {{h.action}}<span style="color: #56626B"> · {{h.when}}</span><sc-if value="{{h.hasNote}}" hint-placeholder-val="{{ false }}"><div style="color: #7C2D12">Lý do: {{h.note}}</div></sc-if></li></sc-for>
+              </ul>
+            </section>
+
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+              <h2 style="margin: 0; font-size: 16px">Bình luận</h2>
+              <sc-for list="{{cur.comments}}" as="cm" hint-placeholder-count="1">
+                <div style="background: #F8FAFB; border-radius: 10px; padding: 8px 12px; font-size: 13px"><strong>{{cm.who}}</strong>: {{cm.text}}</div>
+              </sc-for>
+              <div style="display: flex; gap: 8px">
+                <input value="{{commentDraft}}" onChange="{{setComment}}" aria-label="Viết bình luận" placeholder="Viết bình luận…" style="flex: 1; min-width: 0; height: 40px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px">
+                <button onClick="{{addComment}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #1B262E; color: #FFFFFF; font-weight: 600">Gửi</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ QUEUE ============ -->
+    <sc-if value="{{isQueue}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div>
+          <h1 style="margin: 0; font-size: 26px">Hàng chờ duyệt</h1>
+          <p style="margin: 4px 0 0; color: #56626B">{{queueIntro}}</p>
+        </div>
+        <sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}">
+          <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 28px; text-align: center; color: #56626B">Không có bài nào chờ bạn duyệt.</div>
+        </sc-if>
+        <sc-for list="{{queue}}" as="q" hint-placeholder-count="2">
+          <article style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+              <span style="{{q.chipStyle}}">{{q.statusLabel}}</span>
+              <span style="font-size: 13px; color: #56626B">{{q.brandName}} · {{q.chFull}} · {{q.ownerName}} · đăng {{q.time}} ngày {{q.day}}/12</span>
+            </div>
+            <button onClick="{{q.open}}" style="text-align: left; border: 0; background: transparent; padding: 0; font-size: 18px; font-weight: 600; color: #0F766E; text-decoration: underline">{{q.title}}</button>
+            <p style="margin: 0; font-size: 14px; color: #3C4A53; white-space: pre-line; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical">{{q.excerpt}}</p>
+            <span style="font-size: 13px; color: #15803D">Soát AI: {{q.checkNote}}</span>
+            <sc-if value="{{q.canAct}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <button onClick="{{q.approve}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Duyệt</button>
+                <button onClick="{{q.reject}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid #B91C1C; background: #FFFFFF; color: #B91C1C; font-weight: 600">Yêu cầu sửa</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{q.rejecting}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 8px; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 12px">
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Lý do cần sửa (bắt buộc)
+                  <textarea value="{{rejectReason}}" onChange="{{setRejectReason}}" rows="3" style="border: 1px solid #CDD5DA; border-radius: 8px; padding: 10px; font-weight: 400; background: #FFFFFF"></textarea>
+                </label>
+                <sc-if value="{{rejectErr}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B91C1C">Vui lòng ghi lý do để người viết biết cần sửa gì.</span></sc-if>
+                <div style="display: flex; gap: 8px">
+                  <button onClick="{{confirmReject}}" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #B91C1C; color: #FFFFFF; font-weight: 600">Gửi yêu cầu sửa</button>
+                  <button onClick="{{cancelReject}}" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600">Huỷ</button>
+                </div>
+              </div>
+            </sc-if>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ============ CAMPAIGNS ============ -->
+    <sc-if value="{{isCampaigns}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+          <h1 style="margin: 0; font-size: 26px">Chiến dịch</h1>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button onClick="{{openImport}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #0F766E; background: #FFFFFF; color: #0F766E; font-weight: 600">Nhập file CSV/Excel</button>
+            <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Chiến dịch mới</button>
+          </div>
+        </div>
+
+        <sc-if value="{{importOpen}}" hint-placeholder-val="{{ false }}">
+          <section style="background: #FFFFFF; border: 2px solid #0F766E; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+              <h2 style="margin: 0; font-size: 18px">Nhập số liệu quảng cáo</h2>
+              <button onClick="{{closeImport}}" aria-label="Đóng" style="width: 40px; height: 40px; border: 0; background: transparent; font-size: 20px">×</button>
+            </div>
+            <sc-if value="{{importPick}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+                <p style="margin: 0; font-size: 14px; color: #3C4A53">Xuất file từ Trình quản lý quảng cáo Meta hoặc TikTok Ads, rồi chọn file ở đây. App sẽ cho bạn xem trước, chưa lưu ngay.</p>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Gắn vào chiến dịch
+                  <select style="height: 42px; min-width: 280px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-weight: 400"><option>Cuối năm – Bệnh viện</option><option>TikTok thoái hoá cột sống</option><option>Webinar AI y tế</option></select>
+                </label>
+                <button onClick="{{pickFile}}" style="height: 96px; width: 100%; border-radius: 12px; border: 2px dashed #9AA7AF; background: #FBFCFC; color: #3C4A53; font-weight: 600">Bấm để chọn file (.csv, .xlsx) hoặc kéo thả vào đây</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{importPreview}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <p style="margin: 0; font-size: 14px">File <strong>meta-ads-cuoinam-benhvien.csv</strong> · 5 dòng · nguồn Meta Ads. <span style="color: #92400E">2 dòng (01–02/12) đã có trong app nên sẽ được bỏ qua để không nhân đôi số liệu.</span></p>
+                <div style="overflow-x: auto; border: 1px solid #E5E9EC; border-radius: 10px">
+                  <table class="t" style="min-width: 640px">
+                    <thead><tr><th scope="col" style="width: 18%">Ngày</th><th scope="col" style="width: 20%">Chi phí</th><th scope="col" style="width: 20%">Tiếp cận</th><th scope="col" style="width: 14%">Lượt nhấp</th><th scope="col" style="width: 10%">Lead</th><th scope="col" style="width: 18%">Xử lý</th></tr></thead>
+                    <tbody>
+                      <tr><td>01/12/2026</td><td>1.150.000 đ</td><td>9.800</td><td>212</td><td>3</td><td style="color: #92400E; font-weight: 600">Bỏ qua (trùng)</td></tr>
+                      <tr><td>02/12/2026</td><td>1.090.000 đ</td><td>9.240</td><td>198</td><td>2</td><td style="color: #92400E; font-weight: 600">Bỏ qua (trùng)</td></tr>
+                      <tr><td>03/12/2026</td><td>1.230.000 đ</td><td>10.120</td><td>240</td><td>4</td><td style="color: #15803D; font-weight: 600">Thêm mới</td></tr>
+                      <tr><td>04/12/2026</td><td>1.180.000 đ</td><td>9.960</td><td>221</td><td>3</td><td style="color: #15803D; font-weight: 600">Thêm mới</td></tr>
+                      <tr><td>05/12/2026</td><td>1.020.000 đ</td><td>8.700</td><td>187</td><td>2</td><td style="color: #15803D; font-weight: 600">Thêm mới</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="display: flex; gap: 8px">
+                  <button onClick="{{saveImport}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Lưu 3 dòng mới</button>
+                  <button onClick="{{closeImport}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600">Huỷ</button>
+                </div>
+              </div>
+            </sc-if>
+          </section>
+        </sc-if>
+
+        <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow-x: auto">
+          <table class="t" style="min-width: 900px">
+            <thead><tr><th scope="col" style="width: 22%">Chiến dịch</th><th scope="col" style="width: 12%">Kênh</th><th scope="col" style="width: 12%">Ngày chạy</th><th scope="col" style="width: 12%">Ngân sách</th><th scope="col" style="width: 12%">Đã chi</th><th scope="col" style="width: 7%">Lead</th><th scope="col" style="width: 12%">Chi phí/lead</th><th scope="col" style="width: 11%">Đơn chốt</th></tr></thead>
+            <tbody>
+              <sc-for list="{{campRows}}" as="c" hint-placeholder-count="5">
+                <tr style="{{c.rowStyle}}">
+                  <th scope="row" style="font-weight: 600"><button onClick="{{c.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; color: #0F766E; font-weight: 600; text-decoration: underline">{{c.name}}</button><div style="font-size: 12px; color: #56626B; font-weight: 400">{{c.brandName}} · {{c.aud}}</div></th>
+                  <td>{{c.ch}}</td><td>{{c.start}} – {{c.end}}</td><td>{{c.budgetF}}</td><td>{{c.spendF}}</td><td>{{c.leads}}</td><td style="font-weight: 600">{{c.cplF}}</td><td>{{c.orders}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+
+        <sc-if value="{{hasCamp}}" hint-placeholder-val="{{ true }}">
+          <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline">
+              <h2 style="margin: 0; font-size: 20px">{{camp.name}}</h2>
+              <span style="font-size: 14px; color: #56626B">Mục tiêu: {{camp.goal}} · Phụ trách: {{camp.ownerName}} · {{camp.start}} – {{camp.end}}</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+              <sc-for list="{{camp.kpis}}" as="k" hint-placeholder-count="5">
+                <div style="border: 1px solid #E5E9EC; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+                  <span style="font-size: 13px; color: #56626B">{{k.label}}</span>
+                  <strong style="font-size: 20px; font-variant-numeric: tabular-nums">{{k.value}}</strong>
+                  <span style="font-size: 12px; color: #56626B">{{k.sub}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px">
+              <div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <h3 style="margin: 0; font-size: 15px">Số liệu theo ngày</h3>
+                <div style="overflow-x: auto; border: 1px solid #E5E9EC; border-radius: 10px">
+                  <table class="t" style="min-width: 520px">
+                    <thead><tr><th scope="col" style="width: 20%">Ngày</th><th scope="col" style="width: 24%">Chi phí</th><th scope="col" style="width: 22%">Tiếp cận</th><th scope="col" style="width: 12%">Lead</th><th scope="col" style="width: 22%">Nguồn</th></tr></thead>
+                    <tbody>
+                      <tr><td>09/12</td><td>1.210.000 đ</td><td>9.900</td><td>3</td><td>File Meta Ads</td></tr>
+                      <tr><td>10/12</td><td>1.240.000 đ</td><td>10.300</td><td>4</td><td>File Meta Ads</td></tr>
+                      <tr><td>11/12</td><td>1.190.000 đ</td><td>9.650</td><td>2</td><td>Nhập tay</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <h3 style="margin: 0; font-size: 15px">Bài thuộc chiến dịch</h3>
+                <sc-for list="{{camp.posts}}" as="p" hint-placeholder-count="3">
+                  <button onClick="{{p.open}}" style="text-align: left; border: 1px solid #E5E9EC; background: #FFFFFF; border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px">
+                    <span style="font-size: 14px; font-weight: 600">{{p.title}}</span>
+                    <span style="{{p.chipStyle}}">{{p.statusLabel}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ============ LEADS ============ -->
+    <sc-if value="{{isLeads}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+          <div>
+            <h1 style="margin: 0; font-size: 26px">Lead</h1>
+            <p style="margin: 4px 0 0; color: #56626B">{{leadIntro}}</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <a href="LeadForm.dc.html" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #CDD5DA; background: #FFFFFF; color: #1B262E; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none">Xem form công khai</a>
+            <button onClick="{{exportLeads}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #0F766E; background: #FFFFFF; color: #0F766E; font-weight: 600">Xuất Excel</button>
+            <button onClick="{{toggleAddLead}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Thêm lead</button>
+          </div>
+        </div>
+
+        <sc-if value="{{addLeadOpen}}" hint-placeholder-val="{{ false }}">
+          <section style="background: #FFFFFF; border: 2px solid #0F766E; border-radius: 14px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 220px">Tên khách / cơ sở y tế
+              <input value="{{newLeadName}}" onChange="{{setNewLeadName}}" style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; font-weight: 400">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 160px">Điện thoại
+              <input style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; font-weight: 400" value="0987 654 321">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 220px">Đến từ chiến dịch
+              <select style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-weight: 400"><option>Cuối năm – Bệnh viện</option><option>TikTok thoái hoá cột sống</option><option>Webinar AI y tế</option></select>
+            </label>
+            <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; flex: 1 1 260px; min-height: 42px"><input type="checkbox" checked style="width: 18px; height: 18px"> Khách đã đồng ý cho công ty liên hệ</label>
+            <button onClick="{{addLead}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Lưu lead</button>
+          </section>
+        </sc-if>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <sc-for list="{{leadTabs}}" as="lt" hint-placeholder-count="6">
+            <button onClick="{{lt.pick}}" aria-pressed="{{lt.on}}" style="{{lt.style}}">{{lt.label}} · {{lt.count}}</button>
+          </sc-for>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #56626B; margin-left: auto">Chiến dịch
+            <select value="{{leadCamp}}" onChange="{{setLeadCamp}}" style="height: 38px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 8px; background: #FFFFFF">
+              <option value="all">Tất cả</option><option value="c1">Cuối năm – Bệnh viện</option><option value="c2">Đau lưng văn phòng</option><option value="c3">TikTok thoái hoá cột sống</option><option value="c4">Webinar AI y tế</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow-x: auto">
+          <table class="t" style="min-width: 960px">
+            <thead><tr><th scope="col" style="width: 24%">Khách</th><th scope="col" style="width: 7%">Loại</th><th scope="col" style="width: 13%">Điện thoại</th><th scope="col" style="width: 17%">Chiến dịch</th><th scope="col" style="width: 13%">Sales phụ trách</th><th scope="col" style="width: 14%">Trạng thái</th><th scope="col" style="width: 12%">Giá trị đơn</th></tr></thead>
+            <tbody>
+              <sc-for list="{{leadRows}}" as="l" hint-placeholder-count="6">
+                <tr>
+                  <th scope="row" style="font-weight: 600">{{l.name}}<div style="font-size: 12px; color: #56626B; font-weight: 400">{{l.contact}} · {{l.need}}</div></th>
+                  <td><span style="{{l.typeStyle}}">{{l.type}}</span></td>
+                  <td style="font-variant-numeric: tabular-nums">{{l.phone}}</td>
+                  <td>{{l.campName}}</td>
+                  <td>
+                    <select value="{{l.sales}}" onChange="{{l.setSales}}" disabled="{{cantAssign}}" aria-label="Sales phụ trách" style="height: 36px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 6px; background: #FFFFFF; max-width: 140px">
+                      <option value="">Chưa giao</option><option value="nam">Nam</option><option value="quynh">Quỳnh</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select value="{{l.status}}" onChange="{{l.setStatus}}" disabled="{{l.cantUpdate}}" aria-label="Trạng thái lead" style="{{l.statusStyle}}">
+                      <option value="new">Mới</option><option value="contacted">Đã liên hệ</option><option value="quote">Báo giá</option><option value="won">Chốt đơn</option><option value="lost">Mất</option>
+                    </select>
+                  </td>
+                  <td style="font-variant-numeric: tabular-nums">{{l.valueF}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #56626B">Số điện thoại chỉ hiện đầy đủ cho sales được giao và trưởng phòng. Mọi lead đều có xác nhận đồng ý cho liên hệ (Nghị định 13/2023).</p>
+      </div>
+    </sc-if>
+
+    <!-- ============ REPORTS ============ -->
+    <sc-if value="{{isReports}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+          <h1 style="margin: 0; font-size: 26px">Báo cáo · {{brandName}}</h1>
+          <span style="font-size: 13px; color: #56626B">Tính đến 12/12/2026 · số liệu mẫu</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+          <sc-for list="{{reportKpis}}" as="k" hint-placeholder-count="5">
+            <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 13px; color: #56626B">{{k.label}}</span>
+              <strong style="font-size: 24px; font-variant-numeric: tabular-nums">{{k.value}}</strong>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <section style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <h2 style="margin: 0; font-size: 16px">Chi phí/lead theo chiến dịch</h2>
+            <p style="margin: 0; font-size: 13px; color: #56626B">Thanh càng ngắn càng tốt (mỗi lead rẻ hơn).</p>
+            <sc-for list="{{cplBars}}" as="b" hint-placeholder-count="4">
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>{{b.name}}</span><strong style="font-variant-numeric: tabular-nums">{{b.cplF}}</strong></div>
+                <div style="height: 12px; background: #F1F5F9; border-radius: 6px"><div style="{{b.barStyle}}"></div></div>
+              </div>
+            </sc-for>
+          </section>
+          <section style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <h2 style="margin: 0; font-size: 16px">Tỉ lệ chốt đơn theo chiến dịch</h2>
+            <p style="margin: 0; font-size: 13px; color: #56626B">Số đơn chốt / số lead, do sales cập nhật.</p>
+            <sc-for list="{{winBars}}" as="b" hint-placeholder-count="4">
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>{{b.name}}</span><strong style="font-variant-numeric: tabular-nums">{{b.rateF}}</strong></div>
+                <div style="height: 12px; background: #F1F5F9; border-radius: 6px"><div style="{{b.barStyle}}"></div></div>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+        <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 16px">So sánh theo tháng (tất cả thương hiệu)</h2>
+          <div style="overflow-x: auto; border: 1px solid #E5E9EC; border-radius: 10px">
+            <table class="t" style="min-width: 680px">
+              <thead><tr><th scope="col" style="width: 20%">Tháng</th><th scope="col" style="width: 18%">Chi phí</th><th scope="col" style="width: 16%">Tiếp cận</th><th scope="col" style="width: 10%">Lead</th><th scope="col" style="width: 16%">Chi phí/lead</th><th scope="col" style="width: 10%">Đơn chốt</th><th scope="col" style="width: 10%">Tỉ lệ chốt</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Tháng 10/2026</th><td>32.100.000 đ</td><td>610.000</td><td>98</td><td>327.551 đ</td><td>12</td><td>12,2%</td></tr>
+                <tr><th scope="row">Tháng 11/2026</th><td>41.300.000 đ</td><td>905.000</td><td>189</td><td>218.519 đ</td><td>27</td><td>14,3%</td></tr>
+                <tr><th scope="row">Tháng 12/2026 (đến 12/12)</th><td>9.700.000 đ</td><td>188.000</td><td>66</td><td>146.970 đ</td><td>8</td><td>12,1%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <!-- ============ ASSETS ============ -->
+    <sc-if value="{{isAssets}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+          <h1 style="margin: 0; font-size: 26px">Kho tài sản</h1>
+          <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Tải lên</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <sc-for list="{{assetTabs}}" as="at" hint-placeholder-count="6">
+            <button onClick="{{at.pick}}" aria-pressed="{{at.on}}" style="{{at.style}}">{{at.label}}</button>
+          </sc-for>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #56626B; margin-left: auto">Thẻ
+            <select style="height: 38px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 8px; background: #FFFFFF"><option>Tất cả</option><option>máy M1</option><option>bệnh viện</option><option>Tết</option><option>webinar</option></select>
+          </label>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px">
+          <sc-for list="{{assetItems}}" as="a" hint-placeholder-count="8">
+            <article style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+              <div style="{{a.thumbStyle}}">{{a.kindLabel}}</div>
+              <div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+                <strong style="font-size: 14px; line-height: 1.35; word-break: break-word">{{a.name}}</strong>
+                <span style="font-size: 12px; color: #56626B">{{a.brandName}} · {{a.size}}</span>
+                <span style="font-size: 12px; color: #0F5F58">{{a.tags}}</span>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ PRODUCTS ============ -->
+    <sc-if value="{{isProducts}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+          <div>
+            <h1 style="margin: 0; font-size: 26px">Sản phẩm &amp; giấy phép</h1>
+            <p style="margin: 4px 0 0; color: #56626B">{{prodIntro}}</p>
+          </div>
+          <sc-if value="{{canEditProducts}}" hint-placeholder-val="{{ true }}">
+            <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">+ Thêm sản phẩm / giấy phép</button>
+          </sc-if>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow-x: auto">
+          <table class="t" style="min-width: 980px">
+            <thead><tr><th scope="col" style="width: 24%">Sản phẩm</th><th scope="col" style="width: 12%">Nhóm</th><th scope="col" style="width: 17%">Số lưu hành</th><th scope="col" style="width: 17%">Số XNQC</th><th scope="col" style="width: 16%">Hết hạn</th><th scope="col" style="width: 14%">Hồ sơ</th></tr></thead>
+            <tbody>
+              <sc-for list="{{prodRows}}" as="p" hint-placeholder-count="4">
+                <tr>
+                  <th scope="row" style="font-weight: 600"><button onClick="{{p.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; color: #0F766E; font-weight: 600; text-decoration: underline">{{p.name}}</button><div style="font-size: 12px; color: #56626B; font-weight: 400">{{p.brandName}} · {{p.aud}}</div></th>
+                  <td>{{p.group}}</td><td>{{p.reg}}</td><td>{{p.xnqc}}</td>
+                  <td><span style="{{p.expStyle}}">{{p.expLabel}}</span></td>
+                  <td><a href="#ho-so">{{p.pdf}}</a></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <section id="ho-so" style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 16px">Câu chữ đã được duyệt · {{selProd.name}}</h2>
+          <p style="margin: 0; font-size: 13px; color: #56626B">AI so bài viết với các câu này. Câu nằm ngoài danh sách sẽ được nhắc Pháp chế xem kỹ hơn.</p>
+          <ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+            <sc-for list="{{selProd.phrases}}" as="ph" hint-placeholder-count="3"><li>{{ph}}</li></sc-for>
+          </ul>
+        </section>
+      </div>
+    </sc-if>
+
+    <!-- ============ SETTINGS ============ -->
+    <sc-if value="{{isSettings}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <h1 style="margin: 0; font-size: 26px">Cài đặt</h1>
+        <div role="tablist" style="display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #E5E9EC">
+          <sc-for list="{{setTabs}}" as="st" hint-placeholder-count="4">
+            <button role="tab" aria-selected="{{st.on}}" onClick="{{st.pick}}" style="{{st.style}}">{{st.label}}</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{setBrands}}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 12px; background: #E6F4F1; color: #0F766E; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center">Logo</div>
+                <h2 style="margin: 0; font-size: 18px">Mytocel MSK Việt Nam</h2>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Giọng văn
+                <textarea rows="3" style="border: 1px solid #CDD5DA; border-radius: 8px; padding: 10px; font-weight: 400; line-height: 1.5">Gần gũi, ân cần như người thân hiểu chuyện sức khoẻ. Câu ngắn, dễ hiểu. Xưng "Mytocel", gọi khách là "bạn" hoặc "anh/chị".</textarea>
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Từ nên dùng</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #065F46; font-size: 13px">hỗ trợ</span><span style="padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #065F46; font-size: 13px">giảm cảm giác đau mỏi</span><span style="padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #065F46; font-size: 13px">thư giãn</span></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Từ cấm</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">chữa khỏi</span><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">dứt điểm</span><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">cam kết</span><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">tốt nhất</span><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">số 1</span><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">thay thế thuốc</span></div>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Câu cảnh báo bắt buộc
+                <input value="Đọc kỹ hướng dẫn sử dụng trước khi dùng." style="height: 40px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; font-weight: 400">
+              </label>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center">Logo</div>
+                <h2 style="margin: 0; font-size: 18px">Linhtech Solution</h2>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Giọng văn
+                <textarea rows="3" style="border: 1px solid #CDD5DA; border-radius: 8px; padding: 10px; font-weight: 400; line-height: 1.5">Chuyên nghiệp, rõ ràng, nói về lợi ích công việc cho phòng khám và bệnh viện. Có số liệu cụ thể khi có nguồn.</textarea>
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Từ nên dùng</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #065F46; font-size: 13px">tiết kiệm thời gian</span><span style="padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #065F46; font-size: 13px">số hoá</span><span style="padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #065F46; font-size: 13px">dễ triển khai</span></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Từ cấm</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">đảm bảo 100%</span><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">duy nhất</span><span style="padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 13px">tốt nhất</span></div>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Câu cảnh báo bắt buộc
+                <input value="" placeholder="Không bắt buộc" style="height: 40px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; font-weight: 400">
+              </label>
+            </section>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{setChannels}}" hint-placeholder-val="{{ false }}">
+          <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow-x: auto">
+            <table class="t" style="min-width: 760px">
+              <thead><tr><th scope="col" style="width: 16%">Kênh</th><th scope="col" style="width: 30%">Tài khoản (qua Windsor.ai)</th><th scope="col" style="width: 24%">Thuộc thương hiệu</th><th scope="col" style="width: 30%">Kết nối</th></tr></thead>
+              <tbody>
+                <tr><td>Facebook Page</td><th scope="row">Mytocel MSK Việt Nam</th><td><select aria-label="Thương hiệu" style="height: 36px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 6px; background: #FFFFFF"><option>Mytocel MSK Việt Nam</option><option>Linhtech Solution</option></select></td><td><div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="padding: 2px 9px; border-radius: 999px; background: #FEF2F2; color: #B91C1C; font-size: 12px; font-weight: 600">Mất kết nối từ 10/12</span><button style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #B91C1C; background: #FFFFFF; color: #B91C1C; font-weight: 600; font-size: 13px">Kết nối lại</button></div></td></tr>
+                <tr><td>Facebook Page</td><th scope="row">Thành Linh - Linhtech Solution</th><td><select aria-label="Thương hiệu" style="height: 36px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 6px; background: #FFFFFF"><option>Linhtech Solution</option><option>Mytocel MSK Việt Nam</option></select></td><td><span style="padding: 2px 9px; border-radius: 999px; background: #F0FDF4; color: #15803D; font-size: 12px; font-weight: 600">Đang kết nối</span></td></tr>
+                <tr><td>TikTok (chỉ video)</td><th scope="row">Thành Linh</th><td><select aria-label="Thương hiệu" style="height: 36px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 6px; background: #FFFFFF"><option>Linhtech Solution</option><option>Mytocel MSK Việt Nam</option></select></td><td><span style="padding: 2px 9px; border-radius: 999px; background: #F0FDF4; color: #15803D; font-size: 12px; font-weight: 600">Đang kết nối</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{setMembers}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 2 1 260px">Mời thành viên qua email
+                <input placeholder="ten@congty.vn" style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; font-weight: 400">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px">Vai trò
+                <select style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; background: #FFFFFF; font-weight: 400"><option>Nhân viên MKT</option><option>Pháp chế</option><option>Sales</option><option>Trưởng phòng</option></select>
+              </label>
+              <button style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Gửi lời mời</button>
+            </section>
+            <div style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; overflow-x: auto">
+              <table class="t" style="min-width: 680px">
+                <thead><tr><th scope="col" style="width: 28%">Họ tên</th><th scope="col" style="width: 30%">Email</th><th scope="col" style="width: 22%">Vai trò</th><th scope="col" style="width: 20%">Trạng thái</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Nguyễn Thu Hà</th><td>ha@congty.vn</td><td>Trưởng phòng</td><td>Đang hoạt động</td></tr>
+                  <tr><th scope="row">Trần Đức Minh</th><td>minh@congty.vn</td><td>Nhân viên MKT</td><td>Đang hoạt động</td></tr>
+                  <tr><th scope="row">Lê Thu Trang</th><td>trang@congty.vn</td><td>Nhân viên MKT</td><td>Đang hoạt động</td></tr>
+                  <tr><th scope="row">Phạm Văn Phúc</th><td>phuc@congty.vn</td><td>Pháp chế</td><td>Đang hoạt động</td></tr>
+                  <tr><th scope="row">Đỗ Hoàng Nam</th><td>nam@congty.vn</td><td>Sales</td><td>Đang hoạt động</td></tr>
+                  <tr><th scope="row">Vũ Ngọc Quỳnh</th><td>quynh@congty.vn</td><td>Sales</td><td style="color: #92400E">Đã mời, chưa vào</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{setWindsor}}" hint-placeholder-val="{{ false }}">
+          <section style="background: #FFFFFF; border: 1px solid #E5E9EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+              <h2 style="margin: 0; font-size: 18px">Kết nối Windsor.ai</h2>
+              <span style="padding: 2px 9px; border-radius: 999px; background: #F0FDF4; color: #15803D; font-size: 12px; font-weight: 600">Đã kết nối</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; color: #3C4A53">Windsor.ai là cầu nối để app tự đăng bài lên Facebook Page và TikTok đúng giờ. Khoá API chỉ lưu trên máy chủ, không hiện lại đầy đủ.</p>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Khoá API
+              <input value="••••••••••••3f2a" readonly style="height: 42px; border: 1px solid #CDD5DA; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #F8FAFB; max-width: 360px">
+            </label>
+            <dl style="margin: 0; display: grid; grid-template-columns: 200px 1fr; gap: 8px 12px; font-size: 14px">
+              <dt style="color: #56626B">Lần kiểm tra gần nhất</dt><dd style="margin: 0">12/12/2026 08:00</dd>
+              <dt style="color: #56626B">Tài khoản đã nối</dt><dd style="margin: 0">2 Facebook Page, 1 TikTok</dd>
+              <dt style="color: #56626B">Bộ hẹn giờ đăng bài</dt><dd style="margin: 0">Chạy mỗi 5 phút</dd>
+            </dl>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button onClick="{{testWindsor}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #0F766E; background: #FFFFFF; color: #0F766E; font-weight: 600">Kiểm tra kết nối</button>
+              <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #CDD5DA; background: #FFFFFF; font-weight: 600">Đổi khoá API</button>
+            </div>
+          </section>
+        </sc-if>
+      </div>
+    </sc-if>
+  </main>
+</div>
+
+<!-- ASSISTANT PANEL -->
+<sc-if value="{{asstOpen}}" hint-placeholder-val="{{ false }}">
+  <aside aria-label="Trợ lý AI" style="flex: 1 1 340px; max-width: 400px; min-width: 300px; background: #FFFFFF; border-left: 1px solid #E5E9EC; display: flex; flex-direction: column; box-sizing: border-box">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #E5E9EC">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #0F766E; display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0v3H8z" fill="#FFFFFF"></path><g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><path d="M9.5 16.5c-1 4-4 5-5.5 8"></path><path d="M13 17c0 4-2 6-2 10"></path><path d="M19 17c0 4 2 6 2 10"></path><path d="M22.5 16.5c1 4 4 5 5.5 8"></path></g><circle cx="13" cy="12.5" r="1.7" fill="#0F766E"></circle><circle cx="19" cy="12.5" r="1.7" fill="#0F766E"></circle></svg>
+        </span>
+        <strong style="font-size: 16px">Trợ lý AI</strong>
+      </div>
+      <button onClick="{{toggleAsst}}" aria-label="Đóng trợ lý" style="width: 40px; height: 40px; border: 0; background: transparent; font-size: 20px">×</button>
+    </div>
+    <div style="flex: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+      <p style="margin: 0; font-size: 14px; color: #3C4A53">Hỏi bằng lời về bài đăng, chiến dịch, lead của đội. Trợ lý chỉ trả lời trong phạm vi quyền của bạn.</p>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{suggestions}}" as="sg" hint-placeholder-count="3">
+          <button onClick="{{sg.ask}}" style="text-align: left; border: 1px solid #CDD5DA; background: #FBFCFC; border-radius: 10px; padding: 10px 12px; font-size: 14px">{{sg.q}}</button>
+        </sc-for>
+      </div>
+      <sc-for list="{{msgs}}" as="m" hint-placeholder-count="0">
+        <div style="{{m.style}}">{{m.text}}</div>
+      </sc-for>
+    </div>
+    <div style="padding: 12px 18px 18px; display: flex; gap: 8px; border-top: 1px solid #E5E9EC">
+      <input value="{{asstInput}}" onChange="{{setAsstInput}}" aria-label="Câu hỏi cho trợ lý" placeholder="Hỏi trợ lý…" style="flex: 1; min-width: 0; height: 44px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 12px">
+      <button onClick="{{sendAsst}}" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font-weight: 600">Gửi</button>
+    </div>
+  </aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+const STATUS = {
+  idea: { vi: 'Ý tưởng', en: 'Idea', bg: '#F1F5F9', fg: '#334155', dot: '#94A3B8' },
+  writing: { vi: 'Đang viết', en: 'Writing', bg: '#EFF6FF', fg: '#1D4ED8', dot: '#3B82F6' },
+  pending_owner: { vi: 'Chờ trưởng phòng duyệt', en: 'Awaiting manager', bg: '#F5F3FF', fg: '#6D28D9', dot: '#8B5CF6' },
+  pending_legal: { vi: 'Chờ pháp chế duyệt', en: 'Awaiting legal', bg: '#FFF7ED', fg: '#C2410C', dot: '#F97316' },
+  approved: { vi: 'Đã duyệt', en: 'Approved', bg: '#F0FDFA', fg: '#0F766E', dot: '#14B8A6' },
+  published: { vi: 'Đã đăng', en: 'Published', bg: '#F0FDF4', fg: '#15803D', dot: '#22C55E' },
+  failed: { vi: 'Đăng lỗi', en: 'Failed', bg: '#FEF2F2', fg: '#B91C1C', dot: '#EF4444' }
+};
+const PEOPLE = {
+  ha: { name: 'Nguyễn Thu Hà', short: 'Hà', role: 'Trưởng phòng' },
+  minh: { name: 'Trần Đức Minh', short: 'Minh', role: 'Nhân viên MKT' },
+  trang: { name: 'Lê Thu Trang', short: 'Trang', role: 'Nhân viên MKT' },
+  phuc: { name: 'Phạm Văn Phúc', short: 'Phúc', role: 'Pháp chế' },
+  nam: { name: 'Đỗ Hoàng Nam', short: 'Nam', role: 'Sales' },
+  quynh: { name: 'Vũ Ngọc Quỳnh', short: 'Quỳnh', role: 'Sales' }
+};
+const ROLE_USER = { owner: 'ha', member: 'minh', legal: 'phuc', sales: 'nam' };
+const BRANDS = { m: 'Mytocel MSK Việt Nam', l: 'Linhtech Solution' };
+const CAMPS = {
+  c1: { name: 'Cuối năm – Bệnh viện', brand: 'm', aud: 'B2B', ch: 'Facebook', budget: 30000000, spend: 18400000, reach: 142000, leads: 46, orders: 7, start: '15/11', end: '31/12', goal: 'Lead bệnh viện, phòng khám', inNov: true, owner: 'ha' },
+  c2: { name: 'Đau lưng văn phòng', brand: 'm', aud: 'B2C', ch: 'Facebook, TikTok', budget: 20000000, spend: 19600000, reach: 410000, leads: 112, orders: 21, start: '01/11', end: '30/11', goal: 'Lead người dùng cuối', inNov: true, owner: 'minh' },
+  c3: { name: 'TikTok thoái hoá cột sống', brand: 'm', aud: 'B2C', ch: 'TikTok', budget: 15000000, spend: 9800000, reach: 520000, leads: 39, orders: 4, start: '10/11', end: '20/12', goal: 'Nhận biết + lead', inNov: true, owner: 'trang' },
+  c4: { name: 'Webinar AI y tế', brand: 'l', aud: 'B2B', ch: 'Facebook', budget: 8000000, spend: 3200000, reach: 21000, leads: 58, orders: 3, start: '01/12', end: '20/12', goal: 'Đăng ký webinar', inNov: false, owner: 'ha' },
+  c5: { name: 'Văn phòng khoẻ lưng', brand: 'm', aud: 'B2C', ch: 'Facebook, TikTok', budget: 12000000, spend: 0, reach: 0, leads: 0, orders: 0, start: '15/12', end: '31/12', goal: 'Bán máy M1 dịp cuối năm', inNov: false, owner: 'minh' }
+};
+const PRODUCTS = [
+  { id: 'p1', name: 'Máy massage trị liệu M1', brand: 'm', group: 'Thiết bị y tế loại A', aud: 'B2C', reg: '230001234/PCBA-HN (mẫu)', phrases: ['Hỗ trợ giảm cảm giác đau mỏi vùng lưng, vai gáy.', 'Giúp thư giãn cơ sau thời gian ngồi lâu.', '3 chế độ xoa bóp, 5 mức nhiệt.', 'Đọc kỹ hướng dẫn sử dụng trước khi dùng.'], xnqc: '123/2026/XNQC-YT (mẫu)', exp: '02/01/2027', daysLeft: 21 },
+  { id: 'p2', name: 'Đai nhiệt hồng ngoại cột sống', brand: 'm', group: 'Thiết bị y tế loại A', aud: 'B2C', reg: '230004567/PCBA-HN (mẫu)', phrases: ['Làm ấm vùng lưng, hỗ trợ thư giãn.', 'Đọc kỹ hướng dẫn sử dụng trước khi dùng.'], xnqc: '087/2025/XNQC-YT (mẫu)', exp: '05/12/2026', daysLeft: -7 },
+  { id: 'p3', name: 'Máy đo huyết áp bắp tay BP-200', brand: 'm', group: 'Thiết bị y tế loại B', aud: 'B2B, B2C', reg: '240000789/PCBB-HN (mẫu)', phrases: ['Đo huyết áp và nhịp tim tại nhà.', 'Màn hình lớn, dễ đọc cho người cao tuổi.', 'Đọc kỹ hướng dẫn sử dụng trước khi dùng.'], xnqc: '045/2026/XNQC-YT (mẫu)', exp: '30/09/2027', daysLeft: 292 },
+  { id: 'p4', name: 'Phần mềm quản lý phòng khám ClinicOne', brand: 'l', group: 'Phần mềm', aud: 'B2B', reg: 'Không áp dụng', phrases: ['Quản lý lịch hẹn, hồ sơ bệnh nhân và thu ngân trên một phần mềm.'], xnqc: 'Không cần (không phải thiết bị y tế)', exp: '', daysLeft: 999 }
+];
+const FB_DRAFT = 'Ngồi văn phòng 8 tiếng mỗi ngày, lưng bạn có đang “kêu cứu”?\n\nMáy massage trị liệu M1 giúp chữa dứt điểm đau lưng do ngồi lâu, cam kết khỏi hẳn sau 7 ngày. Hiệu quả vượt trội so với các dòng máy giá rẻ trên thị trường.\n\n• 3 chế độ xoa bóp, 5 mức nhiệt\n• 15 phút mỗi tối, ngay tại nhà\n• Dùng được cho cả bố mẹ lớn tuổi\n\nƯu đãi giảm 15% đến hết 31/12. Nhắn tin cho Page để được tư vấn.';
+const FB_HOOK_ALT = 'Bạn có hay phải đứng dậy vươn vai vì lưng mỏi giữa giờ làm?';
+const FB_HOOK = 'Ngồi văn phòng 8 tiếng mỗi ngày, lưng bạn có đang “kêu cứu”?';
+const TT_DRAFT = '[0–3 giây] Cận cảnh dân văn phòng vươn vai, chữ to: “Lưng bạn có ổn không?”\n[3–12 giây] Đặt M1 sau lưng, bật chế độ nhiệt. Lời thoại: “15 phút mỗi tối, chữa dứt điểm đau lưng.”\n[12–25 giây] Giới thiệu 3 chế độ xoa bóp, dùng được cho bố mẹ.\n[25–30 giây] Kêu gọi: “Giảm 15% đến 31/12, bấm vào link ở trang cá nhân.”';
+const TT_HOOK = '[0–3 giây] Cận cảnh dân văn phòng vươn vai, chữ to: “Lưng bạn có ổn không?”';
+const TT_HOOK_ALT = '[0–3 giây] Màn hình đồng hồ 17:30, một người ôm lưng đứng dậy. Chữ to: “8 tiếng ngồi = ?”';
+const RULES = [
+  { id: 'r1', level: 'red', type: 'Nói như thuốc chữa bệnh', quote: 'chữa dứt điểm đau lưng', fix: 'hỗ trợ giảm cảm giác đau mỏi vùng lưng', why: 'Thiết bị y tế không được quảng cáo là chữa khỏi bệnh.' },
+  { id: 'r2', level: 'red', type: 'Cam kết quá mức', quote: 'cam kết khỏi hẳn sau 7 ngày', fix: 'hiệu quả có thể khác nhau tuỳ cơ địa mỗi người', why: 'Không được hứa chắc chắn kết quả hay thời gian khỏi bệnh.' },
+  { id: 'r3', level: 'yellow', type: 'So sánh với sản phẩm khác', quote: ' Hiệu quả vượt trội so với các dòng máy giá rẻ trên thị trường.', fix: '', why: 'So sánh với sản phẩm khác dễ bị coi là cạnh tranh không lành mạnh.' }
+];
+const LICENSE_LINE = '\n\nSố XNQC: 123/2026/XNQC-YT (mẫu). Đọc kỹ hướng dẫn sử dụng trước khi dùng.';
+const IDEAS = [
+  { angle: 'Giáo dục · B2C', title: '3 dấu hiệu lưng bạn đang quá tải vì ngồi lâu', desc: 'Nêu dấu hiệu, gợi ý thói quen tốt, giới thiệu M1 ở cuối.' },
+  { angle: 'Kể chuyện · B2C', title: 'Một ngày của dân văn phòng cùng máy M1', desc: 'Video đời thường, từ giờ làm tới 15 phút thư giãn buổi tối.' },
+  { angle: 'Hỏi đáp · B2C', title: 'Dùng M1 bao lâu? Ai không nên dùng?', desc: 'Trả lời đúng câu khách hay hỏi trong đoạn chat Zalo.' },
+  { angle: 'Khuyến mãi · B2C', title: 'Ưu đãi 15% cuối năm: quà sức khoẻ cho bố mẹ', desc: 'Nhấn ưu đãi đến 31/12, gợi ý làm quà tặng.' }
+];
+const BRIEF = '[Zalo nhóm MKT – 11/12]\nChị Hà: Tuần sau đẩy máy massage M1 cho dân văn phòng nhé, nhấn mạnh đau lưng do ngồi lâu.\nMinh: Khách hay hỏi dùng bao lâu thì đỡ, người lớn tuổi dùng được không.\nChị Hà: Đang có ưu đãi giảm 15% đến 31/12. Làm 1 bài Facebook + 1 video TikTok.';
+const H = (who, action, when, note) => ({ who, action, when, note: note || '', hasNote: !!note });
+const INIT_POSTS = [
+  { id: 'a1', title: 'Đau lưng văn phòng: 3 bài tập 5 phút', brand: 'm', ch: 'fb', status: 'published', day: 2, time: '19:00', owner: 'minh', camp: 'c5', prod: 'p1', body: 'Ba bài tập giãn cơ đơn giản, làm ngay tại bàn.', link: 'facebook.com/mytocelmsk/posts/1021 (mẫu)', checked: true, history: [H('Hà', 'Trưởng phòng duyệt', '01/12 10:12'), H('Phúc', 'Pháp chế duyệt', '01/12 15:40')], comments: [] },
+  { id: 'a2', title: 'Video: dùng máy massage M1 đúng cách', brand: 'm', ch: 'tt', status: 'published', day: 5, time: '20:00', owner: 'trang', camp: 'c3', prod: 'p1', body: 'Video 45 giây hướng dẫn đặt máy và chọn mức nhiệt.', link: 'tiktok.com/@thanhlinh/video/88 (mẫu)', checked: true, history: [H('Hà', 'Trưởng phòng duyệt', '03/12 09:20'), H('Phúc', 'Pháp chế duyệt', '04/12 11:05')], comments: [] },
+  { id: 'a3', title: 'Hội thảo phục hồi chức năng cho phòng khám', brand: 'm', ch: 'fb', status: 'published', day: 8, time: '08:30', owner: 'ha', camp: 'c1', prod: 'p3', body: 'Mời bác sĩ và quản lý phòng khám tham dự hội thảo ngày 20/12.', link: 'facebook.com/mytocelmsk/posts/1034 (mẫu)', checked: true, history: [H('Hà', 'Trưởng phòng duyệt', '06/12 14:00'), H('Phúc', 'Pháp chế duyệt', '07/12 09:30')], comments: [] },
+  { id: 'a4', title: 'Câu chuyện khách hàng: chị Lan, 52 tuổi', brand: 'm', ch: 'fb', status: 'failed', day: 10, time: '19:30', owner: 'minh', camp: 'c5', prod: 'p1', body: 'Chị Lan chia sẻ thói quen thư giãn buổi tối sau khi nghỉ hưu.', error: 'Page "Mytocel MSK Việt Nam" mất kết nối với Windsor.ai lúc 19:30 ngày 10/12.', checked: true, history: [H('Hà', 'Trưởng phòng duyệt', '08/12 10:00'), H('Phúc', 'Pháp chế duyệt', '09/12 16:20')], comments: [{ who: 'Hà', text: 'Minh kiểm tra lại kết nối Page rồi đăng lại giúp chị nhé.' }] },
+  { id: 'a5', title: 'Checklist chọn đai nhiệt cho người cao tuổi', brand: 'm', ch: 'fb', status: 'pending_owner', day: 13, time: '09:00', owner: 'trang', camp: 'c5', prod: 'p2', body: '5 điều cần xem trước khi mua đai nhiệt cho bố mẹ.', checked: true, history: [H('Trang', 'Gửi duyệt', '11/12 17:05')], comments: [] },
+  { id: 'a6', title: 'TikTok: 1 phút hiểu về thoái hoá cột sống', brand: 'm', ch: 'tt', status: 'pending_legal', day: 14, time: '20:00', owner: 'trang', camp: 'c3', prod: 'p1', body: 'Kịch bản 60 giây, có lời bác sĩ giải thích bằng hình vẽ.', checked: true, history: [H('Trang', 'Gửi duyệt', '10/12 11:00'), H('Hà', 'Trưởng phòng duyệt', '11/12 09:15')], comments: [] },
+  { id: 'a7', title: 'Ưu đãi cuối năm cho bệnh viện', brand: 'm', ch: 'fb', status: 'approved', day: 15, time: '09:00', owner: 'ha', camp: 'c1', prod: 'p3', body: 'Chính sách giá cho đơn hàng bệnh viện ký trước 31/12.', checked: true, history: [H('Hà', 'Trưởng phòng duyệt', '10/12 08:40'), H('Phúc', 'Pháp chế duyệt', '11/12 14:10')], comments: [] },
+  { id: 'a8', title: 'Số hoá hồ sơ bệnh nhân trong 30 ngày', brand: 'l', ch: 'fb', status: 'approved', day: 13, time: '10:00', owner: 'ha', camp: 'c4', prod: 'p4', body: 'Lộ trình 30 ngày chuyển hồ sơ giấy sang phần mềm.', checked: true, history: [H('Hà', 'Trưởng phòng duyệt', '09/12 10:00'), H('Phúc', 'Pháp chế duyệt', '10/12 10:30')], comments: [] },
+  { id: 'a9', title: 'Webinar: AI cho marketing y tế', brand: 'l', ch: 'fb', status: 'pending_owner', day: 16, time: '08:00', owner: 'minh', camp: 'c4', prod: 'p4', body: 'Mời đăng ký webinar 20/12, diễn giả từ Linhtech.', checked: true, history: [H('Minh', 'Gửi duyệt', '12/12 08:30')], comments: [] },
+  { id: 'a10', title: 'Demo phần mềm quản lý phòng khám', brand: 'l', ch: 'tt', status: 'writing', day: 18, time: '19:00', owner: 'minh', camp: 'c4', prod: 'p4', body: 'Quay màn hình demo 3 tính năng chính.', checked: false, history: [], comments: [] },
+  { id: 'a11', title: 'Series “Hỏi bác sĩ” tập 1', brand: 'm', ch: 'tt', status: 'idea', day: 21, time: '20:00', owner: 'trang', camp: 'c3', prod: 'p1', body: 'Ý tưởng: mỗi tuần một câu hỏi về cơ xương khớp.', checked: false, history: [], comments: [] },
+  { id: 'a12', title: 'Lời chúc Giáng sinh từ đội ngũ', brand: 'm', ch: 'fb', status: 'writing', day: 23, time: '18:00', owner: 'ha', camp: '', prod: '', body: 'Ảnh tập thể và lời chúc.', checked: false, history: [], comments: [] },
+  { id: 'a13', title: 'Tổng kết năm 2026', brand: 'l', ch: 'fb', status: 'idea', day: 29, time: '09:00', owner: 'ha', camp: '', prod: '', body: 'Ý tưởng: 10 con số nổi bật trong năm.', checked: false, history: [], comments: [] }
+];
+const LEADS = [
+  { id: 'l1', name: 'BV Đa khoa tỉnh (mẫu) – Khoa PHCN', contact: 'BS. Trần Văn Khoa', need: 'Báo giá 10 máy M1', type: 'B2B', phone: '0912 *** 481', camp: 'c1', sales: 'nam', status: 'quote', value: 120000000 },
+  { id: 'l2', name: 'Phòng khám Cơ xương khớp An Bình', contact: 'Chị Nguyễn Mai', need: 'Hỏi máy đo BP-200', type: 'B2B', phone: '0988 *** 112', camp: 'c1', sales: 'nam', status: 'contacted', value: 0 },
+  { id: 'l3', name: 'Lê Thị Hồng', contact: 'Hà Nội', need: 'Mua M1 tặng mẹ', type: 'B2C', phone: '0903 *** 765', camp: 'c2', sales: 'quynh', status: 'won', value: 4990000 },
+  { id: 'l4', name: 'Phạm Quốc Bảo', contact: 'Bắc Ninh', need: 'Đau lưng khi ngồi lâu', type: 'B2C', phone: '0976 *** 230', camp: 'c2', sales: '', status: 'new', value: 0 },
+  { id: 'l5', name: 'Hoàng Thu Thảo', contact: 'Hải Phòng', need: 'Hỏi giá đai nhiệt', type: 'B2C', phone: '0868 *** 904', camp: 'c3', sales: 'quynh', status: 'lost', value: 0 },
+  { id: 'l6', name: 'Phòng khám Đa khoa Minh Tâm', contact: 'Anh Đặng Tuấn', need: 'Đăng ký webinar', type: 'B2B', phone: '0915 *** 377', camp: 'c4', sales: '', status: 'new', value: 0 },
+  { id: 'l7', name: 'Vũ Đức Anh', contact: 'TP. HCM', need: 'Xem video, hỏi cách dùng', type: 'B2C', phone: '0937 *** 058', camp: 'c3', sales: 'nam', status: 'contacted', value: 0 },
+  { id: 'l8', name: 'Trung tâm PHCN Sao Mai', contact: 'Chị Lý Hằng', need: 'Mua 6 máy M1', type: 'B2B', phone: '0904 *** 619', camp: 'c1', sales: 'nam', status: 'won', value: 85000000 }
+];
+const LEAD_ST = { new: { vi: 'Mới', bg: '#EFF6FF', fg: '#1D4ED8' }, contacted: { vi: 'Đã liên hệ', bg: '#F5F3FF', fg: '#6D28D9' }, quote: { vi: 'Báo giá', bg: '#FFF7ED', fg: '#C2410C' }, won: { vi: 'Chốt đơn', bg: '#F0FDF4', fg: '#15803D' }, lost: { vi: 'Mất', bg: '#F1F5F9', fg: '#475569' } };
+const ASSETS = [
+  { kind: 'logo', name: 'Logo Mytocel – bản màu.svg', brand: 'm', size: '24 KB', tags: '#logo #nhận diện' },
+  { kind: 'logo', name: 'Logo Linhtech – nền trắng.png', brand: 'l', size: '88 KB', tags: '#logo' },
+  { kind: 'photo', name: 'M1 – dân văn phòng.jpg', brand: 'm', size: '2,1 MB', tags: '#máy M1 #văn phòng' },
+  { kind: 'photo', name: 'Hội thảo PHCN 08-12.jpg', brand: 'm', size: '3,4 MB', tags: '#bệnh viện #sự kiện' },
+  { kind: 'video', name: 'M1 – 30 giây.mp4', brand: 'm', size: '42 MB', tags: '#máy M1 #TikTok' },
+  { kind: 'video', name: 'Demo ClinicOne.mp4', brand: 'l', size: '65 MB', tags: '#webinar #demo' },
+  { kind: 'template', name: 'Mẫu bài ưu đãi cuối năm', brand: 'm', size: 'Mẫu chữ', tags: '#Tết #khuyến mãi' },
+  { kind: 'template', name: 'Mẫu bài mời webinar', brand: 'l', size: 'Mẫu chữ', tags: '#webinar' },
+  { kind: 'brandkit', name: 'Bộ nhận diện Mytocel 2026.pdf', brand: 'm', size: '6,8 MB', tags: '#nhận diện #màu #font' }
+];
+const ASSET_KIND = { logo: { vi: 'Logo', bg: '#E6F4F1', fg: '#0F5F58' }, photo: { vi: 'Ảnh', bg: '#EFF6FF', fg: '#1D4ED8' }, video: { vi: 'Video', bg: '#F5F3FF', fg: '#6D28D9' }, template: { vi: 'Mẫu bài', bg: '#FFF7ED', fg: '#9A3412' }, brandkit: { vi: 'Bộ nhận diện', bg: '#FDF2F8', fg: '#9D174D' } };
+const NAV = [
+  { id: 'home', vi: 'Việc của tôi', en: 'My work', roles: 'owner member legal sales' },
+  { id: 'calendar', vi: 'Lịch nội dung', en: 'Content calendar', roles: 'owner member legal' },
+  { id: 'brief', vi: 'Dán brief, AI lên bài', en: 'AI brief to posts', roles: 'owner member' },
+  { id: 'queue', vi: 'Hàng chờ duyệt', en: 'Approvals', roles: 'owner member legal' },
+  { id: 'campaigns', vi: 'Chiến dịch', en: 'Campaigns', roles: 'owner member' },
+  { id: 'leads', vi: 'Lead', en: 'Leads', roles: 'owner member sales' },
+  { id: 'reports', vi: 'Báo cáo', en: 'Reports', roles: 'owner member' },
+  { id: 'assets', vi: 'Kho tài sản', en: 'Asset library', roles: 'owner member legal' },
+  { id: 'products', vi: 'Sản phẩm & giấy phép', en: 'Products & licenses', roles: 'owner member legal' },
+  { id: 'settings', vi: 'Cài đặt', en: 'Settings', roles: 'owner' }
+];
+const T = {
+  vi: { brand: 'Thương hiệu', allBrands: 'Tất cả thương hiệu', viewAs: 'Xem với vai trò (bản mẫu)', assistant: 'Trợ lý AI' },
+  en: { brand: 'Brand', allBrands: 'All brands', viewAs: 'View as (demo)', assistant: 'AI assistant' }
+};
+const fmt = (n) => n.toLocaleString('vi-VN') + ' đ';
+const chip = (s, lang, big) => 'display: inline-flex; align-items: center; gap: 6px; padding: ' + (big ? '6px 12px' : '2px 9px') + '; border-radius: 999px; background: ' + STATUS[s].bg + '; color: ' + STATUS[s].fg + '; font-size: ' + (big ? '14px' : '12px') + '; font-weight: 600; white-space: nowrap';
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'home', lang: 'vi', role: 'owner', brand: 'all', asstOpen: false,
+      calView: 'month', weekStart: 14, fCh: 'all', fOwner: 'all', fCamp: 'all',
+      posts: INIT_POSTS, curId: null, tab: 'fb',
+      briefText: BRIEF, briefBrand: 'm', briefStep: 0, ideaIdx: null,
+      fbText: FB_DRAFT, ttText: TT_DRAFT, editFb: false, editTt: false,
+      rejectFor: null, rejectReason: '', rejectErr: false, toast: '', commentDraft: '',
+      msgs: [], asstInput: '', dragId: null, flowDone: 0,
+      campSel: 'c1', importOpen: false, importStep: 0, leads: LEADS, leadTab: 'all', leadCamp: 'all', addLeadOpen: false, newLeadName: 'Nguyễn Văn Hùng', assetTab: 'all', prodSel: 'p1', setTab: 'brands'
+    };
+  }
+  me() { return PEOPLE[ROLE_USER[this.state.role]]; }
+  go(screen, extra) { this.setState(Object.assign({ screen, toast: '' }, extra || {})); }
+  updPost(id, fn) { this.setState({ posts: this.state.posts.map((p) => (p.id === id ? fn(Object.assign({}, p)) : p)) }); }
+  textOf(p, ch) { if (p.id === 'new') return ch === 'tt' ? this.state.ttText : this.state.fbText; return p.body; }
+  warningsFor(p) {
+    if (!p || !p.checked || p.id !== 'new') return [];
+    const out = [];
+    [['fb', this.state.fbText], ['tt', this.state.ttText]].forEach(([ch, txt]) => {
+      RULES.forEach((r) => { if (txt.indexOf(r.quote) >= 0) out.push(Object.assign({ ch }, r)); });
+      if (ch === 'fb' && txt.indexOf('XNQC') < 0) out.push({ id: 'lic', ch, level: 'yellow', type: 'Thiếu số giấy xác nhận nội dung QC', quote: '(cuối bài)', fix: 'Thêm số XNQC và câu "Đọc kỹ hướng dẫn sử dụng trước khi dùng"', why: 'Bài quảng cáo thiết bị y tế phải ghi số giấy xác nhận nội dung quảng cáo.' });
+    });
+    return out;
+  }
+  applyFix(w) {
+    const key = w.ch === 'tt' ? 'ttText' : 'fbText';
+    let txt = this.state[key];
+    if (w.id === 'lic') txt = txt + LICENSE_LINE; else txt = txt.split(w.quote).join(w.fix);
+    this.setState({ [key]: txt });
+  }
+  postMeta(p, lang) {
+    const st = STATUS[p.status];
+    return Object.assign({}, p, {
+      statusLabel: st[lang], chipStyle: chip(p.status, lang, false), chipStyleLg: chip(p.status, lang, true),
+      chLabel: p.ch === 'tt' ? 'TikTok' : p.ch === 'both' ? 'FB + TikTok' : 'Facebook',
+      chFull: p.ch === 'tt' ? 'TikTok (video)' : p.ch === 'both' ? 'Facebook + TikTok' : 'Facebook Page',
+      ownerName: PEOPLE[p.owner].name, ownerShort: PEOPLE[p.owner].short, brandName: BRANDS[p.brand],
+      campName: p.camp ? CAMPS[p.camp].name : '—', dayStr: String(p.day),
+      hasLink: p.status === 'published' && !!p.link, isFailed: p.status === 'failed',
+      dotStyle: 'width: 8px; height: 8px; border-radius: 4px; flex: none; background: ' + st.dot,
+      cardStyle: 'text-align: left; width: 100%; border: 1px solid ' + st.dot + '55; border-left-width: 1px; background: ' + st.bg + '; color: ' + st.fg + '; border-radius: 8px; padding: 5px 7px; display: flex; flex-direction: column; gap: 2px; cursor: grab',
+      open: () => this.go('post', { curId: p.id, tab: p.ch === 'tt' ? 'tt' : 'fb' }),
+      dragStart: (e) => { try { e.dataTransfer.setData('text/plain', p.id); } catch (err) {} this.setState({ dragId: p.id }); }
+    });
+  }
+  visiblePosts() {
+    const s = this.state;
+    return s.posts.filter((p) => (s.brand === 'all' || p.brand === s.brand) && (s.fCh === 'all' || p.ch === s.fCh || p.ch === 'both') && (s.fOwner === 'all' || p.owner === s.fOwner) && (s.fCamp === 'all' || p.camp === s.fCamp));
+  }
+  dropOn(day) { const id = this.state.dragId; if (!id) return; this.updPost(id, (p) => { p.day = day; return p; }); this.setState({ dragId: null, toast: 'Đã đổi ngày đăng sang ' + day + '/12. Trạng thái duyệt được giữ nguyên.' }); }
+  askAssistant(q) {
+    const s = this.state; let a;
+    if (q.indexOf('chưa duyệt') >= 0) {
+      const pend = s.posts.filter((p) => (p.status === 'pending_owner' || p.status === 'pending_legal'));
+      const wk = pend.filter((p) => p.day >= 7 && p.day <= 13);
+      const nxt = pend.filter((p) => p.day > 13);
+      a = 'Tuần này (7–13/12) còn ' + wk.length + ' bài chưa duyệt: ' + (wk.map((p) => '“' + p.title + '” (' + STATUS[p.status].vi + ')').join('; ') || 'không có') + '. Tuần sau có thêm ' + nxt.length + ' bài đang chờ duyệt.';
+    } else if (q.indexOf('chi phí/lead') >= 0) {
+      if (s.role === 'sales') { a = 'Bạn đang ở vai trò Sales nên không xem được chi phí và ngân sách. Mình có thể cho biết số lead theo chiến dịch.'; }
+      else {
+        const list = Object.values(CAMPS).filter((c) => c.inNov && c.leads > 0).map((c) => ({ c, cpl: Math.round(c.spend / c.leads) })).sort((x, y) => x.cpl - y.cpl);
+        a = 'Tháng 11, chiến dịch có chi phí/lead thấp nhất là “' + list[0].c.name + '”: ' + fmt(list[0].cpl) + ' mỗi lead (' + list[0].c.leads + ' lead). Tiếp theo: ' + list.slice(1).map((x) => x.c.name + ' ' + fmt(x.cpl)).join(', ') + '.';
+      }
+    } else if (q.indexOf('TikTok') >= 0) {
+      a = '5 ý tưởng TikTok cho máy massage M1:\n1. “8 tiếng ngồi = ?”: thử thách đứng dậy vươn vai mỗi giờ.\n2. Một buổi tối 15 phút thư giãn cùng M1.\n3. Con gái tặng bố mẹ M1 dịp cuối năm.\n4. Hỏi nhanh đáp gọn: 3 câu khách hay hỏi.\n5. Mở hộp M1 và hướng dẫn chọn mức nhiệt.\nLưu ý: AI sẽ soát luật quảng cáo khi bạn biến ý tưởng thành bài.';
+    } else { a = '(Bản thiết kế mẫu) Trong app thật, trợ lý sẽ trả lời câu này từ dữ liệu của đội, trong phạm vi quyền của bạn.'; }
+    this.setState({ msgs: s.msgs.concat([{ who: 'me', text: q }, { who: 'ai', text: a }]), asstInput: '' });
+  }
+  renderVals() {
+    const s = this.state; const lang = s.lang; const t = T[lang];
+    const me = this.me(); const meId = ROLE_USER[s.role];
+    const allowed = NAV.filter((n) => n.roles.indexOf(s.role) >= 0);
+    const screen = allowed.some((n) => n.id === s.screen) || s.screen === 'post' ? s.screen : 'home';
+    const pendingForMe = s.posts.filter((p) => (s.role === 'owner' && p.status === 'pending_owner') || (s.role === 'legal' && p.status === 'pending_legal'));
+    const navItems = allowed.map((n) => {
+      const on = n.id === screen || (screen === 'post' && n.id === 'calendar');
+      const badge = n.id === 'queue' ? pendingForMe.length : 0;
+      return { label: n[lang], badge, hasBadge: badge > 0, go: () => this.go(n.id), style: 'display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 0; font-size: 14px; font-weight: ' + (on ? '600' : '500') + '; background: ' + (on ? '#E6F4F1' : 'transparent') + '; color: ' + (on ? '#0F5F58' : '#3C4A53') };
+    });
+    const pm = (p) => this.postMeta(p, lang);
+    const brandPosts = s.posts.filter((p) => s.brand === 'all' || p.brand === s.brand);
+
+    // home
+    const mine = brandPosts.filter((p) => p.owner === meId && (p.status === 'writing' || p.status === 'idea'));
+    const upcoming = brandPosts.filter((p) => p.day >= 12 && p.day <= 14 && p.status !== 'published' && p.status !== 'failed');
+    const failed = brandPosts.filter((p) => p.status === 'failed');
+    const lic = PRODUCTS.filter((p) => p.daysLeft <= 30 && (s.brand === 'all' || p.brand === s.brand));
+    const card = (title, list, emptyText, warn) => ({ title, count: list.length, empty: list.length === 0, emptyText, items: list.slice(0, 4), countStyle: 'min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; background: ' + (warn && list.length ? '#FEF2F2' : '#F1F5F9') + '; color: ' + (warn && list.length ? '#B91C1C' : '#334155') });
+    const postItems = (list) => list.map((p) => { const m = pm(p); return { title: p.title, statusLabel: m.statusLabel, chipStyle: m.chipStyle, meta: m.chLabel + ' · ' + p.time + ' ' + p.day + '/12', open: m.open }; });
+    const licItems = lic.map((p) => ({ title: p.name, statusLabel: p.daysLeft < 0 ? 'Đã hết hạn' : 'Còn ' + p.daysLeft + ' ngày', chipStyle: 'display: inline-flex; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: ' + (p.daysLeft < 0 ? '#FEE2E2' : '#FEF3C7') + '; color: ' + (p.daysLeft < 0 ? '#991B1B' : '#92400E'), meta: 'Hết hạn ' + p.exp, open: () => this.go('products') }));
+    const homeCards = [
+      card('Bài tôi đang viết', postItems(mine), 'Bạn không có bài nào đang viết.'),
+      card('Bài chờ tôi duyệt', postItems(pendingForMe), s.role === 'owner' || s.role === 'legal' ? 'Không có bài nào chờ bạn duyệt.' : 'Vai trò của bạn không duyệt bài.', false),
+      card('Sắp đăng trong 48 giờ', postItems(upcoming), 'Không có bài nào sắp đăng.'),
+      card('Bài đăng lỗi', postItems(failed), 'Không có bài lỗi.', true),
+      card('Giấy phép quảng cáo sắp hết hạn', licItems, 'Mọi giấy phép còn hạn trên 30 ngày.', true)
+    ];
+    const FLOW = ['Dán brief', 'AI viết nháp', 'Soát AI', 'Gửi duyệt', 'Trưởng phòng duyệt', 'Pháp chế duyệt', 'Hẹn giờ trên lịch', 'Đã đăng'];
+    const np = s.posts.find((p) => p.id === 'new');
+    let done = 0;
+    if (s.briefStep >= 1) done = 1; if (s.briefStep >= 2) done = 2; if (np && np.checked) done = 3;
+    if (np) { const order = { writing: done, pending_owner: 4, pending_legal: 5, approved: 7, published: 8 }; done = Math.max(done, order[np.status] || 0); }
+    const flowSteps = FLOW.map((label, i) => ({ n: i + 1, label, style: 'display: inline-flex; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (i < done ? 'background: #0F766E; color: #FFFFFF' : i === done ? 'background: #FFFFFF; color: #0F766E; border: 2px solid #0F766E' : 'background: #F1F5F9; color: #56626B') }));
+
+    // calendar
+    const vis = this.visiblePosts().map(pm);
+    const byDay = (d) => vis.filter((p) => p.day === d).sort((a, b) => (a.time < b.time ? -1 : 1));
+    const monthCells = [];
+    for (let i = 0; i < 35; i++) {
+      const d = i;
+      const inMonth = d >= 1 && d <= 31;
+      const label = d === 0 ? '30/11' : inMonth ? String(d) : (d - 31) + '/1';
+      const today = d === 12;
+      monthCells.push({ label, posts: inMonth ? byDay(d) : [], drop: (e) => { e.preventDefault(); if (inMonth) this.dropOn(d); },
+        style: 'min-height: 128px; padding: 6px; box-sizing: border-box; border-right: 1px solid #EEF1F3; border-bottom: 1px solid #EEF1F3; display: flex; flex-direction: column; gap: 4px; background: ' + (inMonth ? (today ? '#F0FDFA' : '#FFFFFF') : '#F8FAFB'),
+        numStyle: 'font-size: 12px; font-weight: 600; ' + (today ? 'color: #FFFFFF; background: #0F766E; border-radius: 10px; padding: 0 7px; align-self: flex-start' : 'color: ' + (inMonth ? '#3C4A53' : '#9AA7AF')) });
+    }
+    const WD = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'];
+    const weekCells = WD.map((w, i) => { const d = s.weekStart + i; const ok = d <= 31; return { label: w + ' · ' + (ok ? d + '/12' : (d - 31) + '/1'), posts: ok ? byDay(d) : [], drop: (e) => { e.preventDefault(); if (ok) this.dropOn(d); }, style: 'min-height: 420px; min-width: 130px; background: ' + (d === 12 ? '#F0FDFA' : '#FFFFFF') + '; border: 1px solid #E5E9EC; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px' }; });
+    const legend = Object.keys(STATUS).map((k) => ({ label: STATUS[k][lang], style: chip(k, lang, false) }));
+    const seg = (on) => 'height: 38px; padding: 0 14px; border: 0; font-weight: 600; background: ' + (on ? '#1B262E' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#3C4A53');
+
+    // brief
+    const BS = ['Dán brief', 'Chọn ý tưởng', 'Xem và sửa nháp'];
+    const briefSteps = BS.map((label, i) => ({ n: i + 1, label, style: 'padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (i <= s.briefStep ? 'background: #E6F4F1; color: #0F5F58' : 'background: #F1F5F9; color: #56626B') }));
+    const ideas = IDEAS.map((it, i) => Object.assign({}, it, { selected: s.ideaIdx === i, pick: () => this.setState({ ideaIdx: i }), style: 'text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #FFFFFF; border: 2px solid ' + (s.ideaIdx === i ? '#0F766E' : '#E5E9EC') + '; box-shadow: ' + (s.ideaIdx === i ? '0 0 0 3px #CCFBF1' : 'none') }));
+    const drafts = [
+      { label: 'Facebook', hint: 'Bài đăng Page', text: s.fbText, editing: s.editFb, viewing: !s.editFb, editLabel: s.editFb ? 'Xong' : 'Sửa', edit: () => this.setState({ editFb: !s.editFb }), change: (e) => this.setState({ fbText: e.target.value }), rewrite: () => this.setState({ fbText: s.fbText.indexOf(FB_HOOK) === 0 ? s.fbText.replace(FB_HOOK, FB_HOOK_ALT) : s.fbText.replace(FB_HOOK_ALT, FB_HOOK) }) },
+      { label: 'TikTok', hint: 'Kịch bản video 30 giây', text: s.ttText, editing: s.editTt, viewing: !s.editTt, editLabel: s.editTt ? 'Xong' : 'Sửa', edit: () => this.setState({ editTt: !s.editTt }), change: (e) => this.setState({ ttText: e.target.value }), rewrite: () => this.setState({ ttText: s.ttText.indexOf(TT_HOOK) === 0 ? s.ttText.replace(TT_HOOK, TT_HOOK_ALT) : s.ttText.replace(TT_HOOK_ALT, TT_HOOK) }) }
+    ];
+
+    // post detail
+    const curRaw = s.posts.find((p) => p.id === s.curId) || s.posts[0];
+    const cur = pm(curRaw);
+    const warnings = this.warningsFor(curRaw).map((w) => Object.assign({}, w, {
+      levelLabel: w.level === 'red' ? 'Nghiêm trọng' : 'Cần xem lại', chLabel: w.ch === 'tt' ? 'TikTok' : 'Facebook',
+      fixLabel: w.fix || 'Bỏ câu này', apply: () => this.applyFix(w),
+      boxStyle: 'display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 10px; border: 1px solid ' + (w.level === 'red' ? '#FECACA' : '#FDE68A') + '; background: ' + (w.level === 'red' ? '#FEF2F2' : '#FFFBEB'),
+      tagStyle: 'padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: ' + (w.level === 'red' ? '#B91C1C' : '#FCD34D') + '; color: ' + (w.level === 'red' ? '#FFFFFF' : '#78350F')
+    }));
+    const hasRed = warnings.some((w) => w.level === 'red');
+    const isOwnerOrAuthor = s.role === 'owner' || (s.role === 'member' && curRaw.owner === meId);
+    const canEdit = curRaw.id === 'new' && isOwnerOrAuthor && (curRaw.status === 'writing');
+    const tabs = curRaw.ch === 'both' ? ['fb', 'tt'] : [curRaw.ch];
+    const tab = tabs.indexOf(s.tab) >= 0 ? s.tab : tabs[0];
+    const chTabs = tabs.map((k) => ({ label: k === 'tt' ? 'TikTok' : 'Facebook', on: k === tab, pick: () => this.setState({ tab: k }), style: 'height: 42px; padding: 0 14px; border: 0; background: transparent; font-weight: 600; border-bottom: 3px solid ' + (k === tab ? '#0F766E' : 'transparent') + '; color: ' + (k === tab ? '#0F766E' : '#56626B') }));
+    const prod = PRODUCTS.find((p) => p.id === curRaw.prod);
+    const curProd = prod ? { name: prod.name, xnqc: prod.xnqc, expLabel: prod.daysLeft === 999 ? 'Không cần giấy phép quảng cáo' : prod.daysLeft < 0 ? 'Giấy phép đã hết hạn ngày ' + prod.exp + ' – không được hẹn giờ đăng' : 'Còn hạn đến ' + prod.exp + ' (' + prod.daysLeft + ' ngày)', expStyle: 'align-self: flex-start; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; background: ' + (prod.daysLeft < 0 ? '#FEE2E2' : prod.daysLeft <= 30 ? '#FEF3C7' : '#ECFDF5') + '; color: ' + (prod.daysLeft < 0 ? '#991B1B' : prod.daysLeft <= 30 ? '#92400E' : '#065F46') } : { name: 'Chưa gắn sản phẩm', xnqc: '—', expLabel: 'Bài không nói về sản phẩm', expStyle: 'font-size: 13px; color: #56626B' };
+    const stepState = (n) => { const st = curRaw.status; if (n === 1) return st === 'pending_owner' ? 'cur' : (['pending_legal', 'approved', 'published', 'failed'].indexOf(st) >= 0 ? 'done' : 'todo'); return st === 'pending_legal' ? 'cur' : (['approved', 'published', 'failed'].indexOf(st) >= 0 ? 'done' : 'todo'); };
+    const approvalSteps = [['Bước 1 · Trưởng phòng (Hà)', 1], ['Bước 2 · Pháp chế (Phúc)', 2]].map(([label, n]) => { const x = stepState(n); return { label, state: x === 'done' ? 'Đã duyệt' : x === 'cur' ? 'Đang chờ duyệt' : 'Chưa tới bước này', style: 'display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; border: 1px solid ' + (x === 'done' ? '#99F6E4' : x === 'cur' ? '#C4B5FD' : '#E5E9EC') + '; background: ' + (x === 'done' ? '#F0FDFA' : x === 'cur' ? '#F5F3FF' : '#FFFFFF') + '; color: ' + (x === 'done' ? '#0F5F58' : x === 'cur' ? '#5B21B6' : '#56626B') }; });
+    const submitDisabled = !curRaw.checked || hasRed;
+    const dayOptions = []; for (let d = 1; d <= 31; d++) dayOptions.push({ v: String(d), label: d + '/12' });
+
+    // queue
+    const queueRaw = s.role === 'owner' ? s.posts.filter((p) => p.status === 'pending_owner') : s.role === 'legal' ? s.posts.filter((p) => p.status === 'pending_legal') : s.posts.filter((p) => p.owner === meId && (p.status === 'pending_owner' || p.status === 'pending_legal'));
+    const queue = queueRaw.filter((p) => s.brand === 'all' || p.brand === s.brand).map((p) => { const m = pm(p); return Object.assign(m, {
+      excerpt: p.id === 'new' ? s.fbText : p.body, checkNote: 'đã soát, không còn cảnh báo nghiêm trọng',
+      canAct: (s.role === 'owner' || s.role === 'legal') && s.rejectFor !== p.id, rejecting: s.rejectFor === p.id,
+      approve: () => {
+        const by = me.short; const isOwner = s.role === 'owner';
+        this.updPost(p.id, (x) => { x.status = isOwner ? 'pending_legal' : 'approved'; x.history = x.history.concat([H(by, isOwner ? 'Trưởng phòng duyệt' : 'Pháp chế duyệt – đã hẹn giờ ' + x.time + ' ngày ' + x.day + '/12', '12/12 ' + (isOwner ? '10:05' : '10:20'))]); return x; });
+        this.setState({ toast: isOwner ? 'Đã duyệt bước 1. Bài chuyển sang "Chờ pháp chế duyệt". Đổi vai trò sang Pháp chế để duyệt bước 2.' : 'Đã duyệt bước 2. Bài đã được hẹn giờ ' + p.time + ' ngày ' + p.day + '/12 trên lịch.' });
+      },
+      reject: () => this.setState({ rejectFor: p.id, rejectReason: '', rejectErr: false })
+    }); });
+
+    // assistant
+    const suggestions = ['Tuần này còn bài nào chưa duyệt?', 'Chiến dịch nào tháng 11 có chi phí/lead thấp nhất?', 'Viết 5 ý tưởng TikTok cho máy massage M1'].map((q) => ({ q, ask: () => this.askAssistant(q) }));
+    const msgs = s.msgs.map((m) => ({ text: m.text, style: 'white-space: pre-line; font-size: 14px; line-height: 1.55; padding: 10px 12px; border-radius: 12px; max-width: 92%; ' + (m.who === 'me' ? 'align-self: flex-end; background: #0F766E; color: #FFFFFF' : 'align-self: flex-start; background: #F1F5F9; color: #1B262E') }));
+
+    // campaigns
+    const campList = Object.keys(CAMPS).map((k) => Object.assign({ id: k }, CAMPS[k])).filter((c) => s.brand === 'all' || c.brand === s.brand);
+    const campRows = campList.map((c) => ({ name: c.name, brandName: BRANDS[c.brand], aud: c.aud, ch: c.ch, start: c.start, end: c.end, budgetF: fmt(c.budget), spendF: fmt(c.spend), leads: c.leads, orders: c.orders, cplF: c.leads ? fmt(Math.round(c.spend / c.leads)) : 'Chưa chạy', pick: () => this.setState({ campSel: c.id }), rowStyle: c.id === s.campSel ? 'background: #F0FDFA' : '' }));
+    const cs = CAMPS[s.campSel] ? Object.assign({ id: s.campSel }, CAMPS[s.campSel]) : null;
+    const camp = cs ? { name: cs.name, goal: cs.goal, ownerName: PEOPLE[cs.owner].name, start: cs.start, end: cs.end,
+      kpis: [{ label: 'Ngân sách', value: fmt(cs.budget), sub: 'Đã chi ' + Math.round(cs.spend * 100 / cs.budget) + '%' }, { label: 'Đã chi', value: fmt(cs.spend), sub: 'đến 12/12' }, { label: 'Lượt tiếp cận', value: cs.reach.toLocaleString('vi-VN'), sub: cs.ch }, { label: 'Lead', value: String(cs.leads), sub: 'Chi phí/lead ' + (cs.leads ? fmt(Math.round(cs.spend / cs.leads)) : '—') }, { label: 'Đơn chốt', value: String(cs.orders), sub: 'Tỉ lệ chốt ' + (cs.leads ? (cs.orders * 100 / cs.leads).toFixed(1).replace('.', ',') + '%' : '—') }],
+      posts: s.posts.filter((p) => p.camp === cs.id).map((p) => { const m = pm(p); return { title: p.title, statusLabel: m.statusLabel, chipStyle: m.chipStyle + '; align-self: flex-start', open: m.open }; }) } : null;
+
+    // leads
+    const leadsB = s.leads.filter((l) => (s.brand === 'all' || CAMPS[l.camp].brand === s.brand) && (s.leadCamp === 'all' || l.camp === s.leadCamp) && (s.role !== 'sales' || l.sales === meId || l.sales === ''));
+    const leadTabs = [['all', 'Tất cả']].concat(Object.keys(LEAD_ST).map((k) => [k, LEAD_ST[k].vi])).map(([k, label]) => ({ label, count: k === 'all' ? leadsB.length : leadsB.filter((l) => l.status === k).length, on: s.leadTab === k, pick: () => this.setState({ leadTab: k }), style: 'height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid ' + (s.leadTab === k ? '#0F766E' : '#CDD5DA') + '; background: ' + (s.leadTab === k ? '#0F766E' : '#FFFFFF') + '; color: ' + (s.leadTab === k ? '#FFFFFF' : '#3C4A53') }));
+    const updLead = (id, fn) => this.setState({ leads: this.state.leads.map((l) => (l.id === id ? fn(Object.assign({}, l)) : l)) });
+    const leadRows = leadsB.filter((l) => s.leadTab === 'all' || l.status === s.leadTab).map((l) => Object.assign({}, l, {
+      campName: CAMPS[l.camp].name, valueF: l.value ? fmt(l.value) : '—',
+      typeStyle: 'padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: ' + (l.type === 'B2B' ? '#EEF2FF' : '#FDF2F8') + '; color: ' + (l.type === 'B2B' ? '#3730A3' : '#9D174D'),
+      statusStyle: 'height: 36px; border-radius: 8px; padding: 0 6px; font-weight: 600; border: 1px solid ' + LEAD_ST[l.status].fg + '55; background: ' + LEAD_ST[l.status].bg + '; color: ' + LEAD_ST[l.status].fg,
+      cantUpdate: !(s.role === 'owner' || (s.role === 'sales' && l.sales === meId)),
+      setStatus: (e) => { const v = e.target.value; updLead(l.id, (x) => { x.status = v; if (v === 'won' && !x.value) x.value = 4990000; return x; }); this.setState({ toast: 'Đã cập nhật lead “' + l.name + '” sang ' + LEAD_ST[v].vi + '.' }); },
+      setSales: (e) => { const v = e.target.value; updLead(l.id, (x) => { x.sales = v; return x; }); }
+    }));
+
+    // reports
+    const totSpend = campList.reduce((a, c) => a + c.spend, 0), totReach = campList.reduce((a, c) => a + c.reach, 0), totLeads = campList.reduce((a, c) => a + c.leads, 0), totOrders = campList.reduce((a, c) => a + c.orders, 0);
+    const reportKpis = [{ label: 'Tổng chi phí', value: fmt(totSpend) }, { label: 'Lượt tiếp cận', value: totReach.toLocaleString('vi-VN') }, { label: 'Lead', value: String(totLeads) }, { label: 'Chi phí/lead', value: totLeads ? fmt(Math.round(totSpend / totLeads)) : '—' }, { label: 'Tỉ lệ chốt', value: totLeads ? (totOrders * 100 / totLeads).toFixed(1).replace('.', ',') + '%' : '—' }];
+    const ran = campList.filter((c) => c.leads > 0);
+    const maxCpl = Math.max.apply(null, ran.map((c) => c.spend / c.leads).concat([1]));
+    const cplBars = ran.map((c) => ({ name: c.name, cpl: c.spend / c.leads })).sort((a, b) => a.cpl - b.cpl).map((b) => ({ name: b.name, cplF: fmt(Math.round(b.cpl)), barStyle: 'height: 12px; border-radius: 6px; background: #0F766E; width: ' + Math.max(4, Math.round(b.cpl * 100 / maxCpl)) + '%' }));
+    const maxRate = Math.max.apply(null, ran.map((c) => c.orders / c.leads).concat([0.01]));
+    const winBars = ran.map((c) => ({ name: c.name, r: c.orders / c.leads })).sort((a, b) => b.r - a.r).map((b) => ({ name: b.name, rateF: (b.r * 100).toFixed(1).replace('.', ',') + '%', barStyle: 'height: 12px; border-radius: 6px; background: #C2410C; width: ' + Math.max(4, Math.round(b.r * 100 / maxRate)) + '%' }));
+
+    // assets
+    const assetTabs = [['all', 'Tất cả']].concat(Object.keys(ASSET_KIND).map((k) => [k, ASSET_KIND[k].vi])).map(([k, label]) => ({ label, on: s.assetTab === k, pick: () => this.setState({ assetTab: k }), style: 'height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid ' + (s.assetTab === k ? '#0F766E' : '#CDD5DA') + '; background: ' + (s.assetTab === k ? '#0F766E' : '#FFFFFF') + '; color: ' + (s.assetTab === k ? '#FFFFFF' : '#3C4A53') }));
+    const assetItems = ASSETS.filter((a) => (s.brand === 'all' || a.brand === s.brand) && (s.assetTab === 'all' || a.kind === s.assetTab)).map((a) => Object.assign({}, a, { brandName: BRANDS[a.brand], kindLabel: ASSET_KIND[a.kind].vi, thumbStyle: 'height: 120px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; background: ' + ASSET_KIND[a.kind].bg + '; color: ' + ASSET_KIND[a.kind].fg }));
+
+    // products
+    const prodRows = PRODUCTS.filter((p) => s.brand === 'all' || p.brand === s.brand).map((p) => ({ name: p.name, brandName: BRANDS[p.brand], aud: p.aud, group: p.group, reg: p.reg, xnqc: p.xnqc, pdf: p.daysLeft === 999 ? '—' : 'giay-phep-' + p.id + '.pdf', pick: () => this.setState({ prodSel: p.id }),
+      expLabel: p.daysLeft === 999 ? 'Không áp dụng' : p.daysLeft < 0 ? 'Đã hết hạn ' + p.exp : p.daysLeft <= 30 ? p.exp + ' · còn ' + p.daysLeft + ' ngày' : p.exp,
+      expStyle: 'display: inline-flex; padding: 3px 9px; border-radius: 8px; font-size: 13px; font-weight: 600; background: ' + (p.daysLeft < 0 ? '#FEE2E2' : p.daysLeft <= 30 ? '#FEF3C7' : '#F1F5F9') + '; color: ' + (p.daysLeft < 0 ? '#991B1B' : p.daysLeft <= 30 ? '#92400E' : '#334155') }));
+    const sp = PRODUCTS.find((p) => p.id === s.prodSel) || PRODUCTS[0];
+
+    // settings
+    const setTabs = [['brands', 'Thương hiệu'], ['channels', 'Kênh đăng'], ['members', 'Thành viên & vai trò'], ['windsor', 'Kết nối Windsor.ai']].map(([k, label]) => ({ label, on: s.setTab === k, pick: () => this.setState({ setTab: k }), style: 'height: 44px; padding: 0 14px; border: 0; background: transparent; font-weight: 600; border-bottom: 3px solid ' + (s.setTab === k ? '#0F766E' : 'transparent') + '; color: ' + (s.setTab === k ? '#0F766E' : '#56626B') }));
+
+    const screenTitle = (NAV.find((n) => n.id === screen) || NAV[0])[lang];
+    return {
+      t, me: { name: me.name, short: me.short, initial: me.short.charAt(0) }, brand: s.brand, role: s.role, lang,
+      isVi: lang === 'vi', isEn: lang === 'en', viStyle: seg(lang === 'vi'), enStyle: seg(lang === 'en'),
+      setVi: () => this.setState({ lang: 'vi' }), setEn: () => this.setState({ lang: 'en' }),
+      setBrand: (e) => this.setState({ brand: e.target.value }), setRole: (e) => this.setState({ role: e.target.value, rejectFor: null }),
+      toggleAsst: () => this.setState({ asstOpen: !s.asstOpen }), asstOpen: s.asstOpen,
+      navItems, toast: s.toast, hasToast: !!s.toast, closeToast: () => this.setState({ toast: '' }),
+      brandName: s.brand === 'all' ? 'Tất cả thương hiệu' : BRANDS[s.brand],
+      isHome: screen === 'home', isCalendar: screen === 'calendar', isBrief: screen === 'brief', isPost: screen === 'post', isQueue: screen === 'queue',
+      isCampaigns: screen === 'campaigns', isLeads: screen === 'leads', isReports: screen === 'reports', isAssets: screen === 'assets', isProducts: screen === 'products', isSettings: screen === 'settings',
+      isOther: ['campaigns', 'leads', 'reports', 'assets', 'products', 'settings'].indexOf(screen) >= 0, screenTitle,
+      goBrief: () => this.go('brief'), goCalendar: () => this.go('calendar'), goQueue: () => this.go('queue'),
+      homeCards, flowSteps,
+      calTitle: s.calView === 'month' ? 'Tháng 12/2026' : 'Tuần ' + s.weekStart + '/12 – ' + (s.weekStart + 6 > 31 ? (s.weekStart + 6 - 31) + '/1' : (s.weekStart + 6) + '/12'),
+      isMonth: s.calView === 'month', isWeek: s.calView === 'week', monthBtnStyle: seg(s.calView === 'month'), weekBtnStyle: seg(s.calView === 'week'),
+      viewMonth: () => this.setState({ calView: 'month' }), viewWeek: () => this.setState({ calView: 'week' }),
+      prevWeek: () => this.setState({ weekStart: Math.max(7, s.weekStart - 7) }), nextWeek: () => this.setState({ weekStart: Math.min(28, s.weekStart + 7) }),
+      fCh: s.fCh, fOwner: s.fOwner, fCamp: s.fCamp,
+      setFCh: (e) => this.setState({ fCh: e.target.value }), setFOwner: (e) => this.setState({ fOwner: e.target.value }), setFCamp: (e) => this.setState({ fCamp: e.target.value }),
+      legend, weekdays: WD, monthCells, weekCells, allowDrop: (e) => e.preventDefault(),
+      briefSteps, briefText: s.briefText, setBriefText: (e) => this.setState({ briefText: e.target.value }), briefBrand: s.briefBrand, setBriefBrand: (e) => this.setState({ briefBrand: e.target.value }),
+      genIdeas: () => this.setState({ briefStep: Math.max(1, s.briefStep) }), showIdeas: s.briefStep >= 1, ideas, noIdea: s.ideaIdx === null,
+      draftBtnStyle: 'height: 44px; padding: 0 18px; border-radius: 10px; border: 0; font-weight: 600; background: ' + (s.ideaIdx === null ? '#CDD5DA' : '#0F766E') + '; color: ' + (s.ideaIdx === null ? '#3C4A53' : '#FFFFFF'),
+      genDrafts: () => { if (s.ideaIdx !== null) this.setState({ briefStep: 2, fbText: FB_DRAFT, ttText: TT_DRAFT }); },
+      showDrafts: s.briefStep >= 2, ideaTitle: s.ideaIdx !== null ? IDEAS[s.ideaIdx].title : '', drafts,
+      saveDraft: () => {
+        const title = IDEAS[s.ideaIdx === null ? 0 : s.ideaIdx].title;
+        const others = s.posts.filter((p) => p.id !== 'new');
+        const np2 = { id: 'new', title, brand: s.briefBrand, ch: 'both', status: 'writing', day: 17, time: '09:00', owner: s.role === 'owner' ? 'ha' : 'minh', camp: 'c5', prod: 'p1', body: '', checked: false, history: [], comments: [] };
+        this.setState({ posts: others.concat([np2]), screen: 'post', curId: 'new', tab: 'fb', toast: 'Đã lưu bài vào lịch ngày 17/12, trạng thái Đang viết. Bước tiếp theo: chạy soát AI.' });
+      },
+      cur, curText: this.textOf(curRaw, tab), chTabs, attachments: curRaw.id === 'new' ? [{ kind: 'ẢNH', name: 'm1-vanphong.jpg' }, { kind: 'VIDEO', name: 'm1-30giay.mp4' }] : [{ kind: 'ẢNH', name: 'anh-bai-' + curRaw.id + '.jpg' }],
+      canEdit, notChecked: !curRaw.checked, checkedClean: curRaw.checked && warnings.length === 0, warnings,
+      checkBtnLabel: curRaw.checked ? 'Soát lại' : 'Chạy soát AI',
+      runCheck: () => { this.updPost(curRaw.id, (p) => { p.checked = true; return p; }); this.setState({ toast: '' }); },
+      canSubmit: curRaw.status === 'writing' && isOwnerOrAuthor, submitDisabled,
+      submitHint: !curRaw.checked ? 'Cần chạy soát AI trước khi gửi duyệt.' : hasRed ? 'Còn cảnh báo nghiêm trọng, hãy sửa trước khi gửi.' : 'Bài sẽ tới Trưởng phòng duyệt, sau đó tới Pháp chế.',
+      submitStyle: 'height: 46px; border-radius: 10px; border: 0; font-weight: 600; background: ' + (submitDisabled ? '#CDD5DA' : '#0F766E') + '; color: ' + (submitDisabled ? '#3C4A53' : '#FFFFFF'),
+      submitPost: () => { if (submitDisabled) return; this.updPost(curRaw.id, (p) => { p.status = 'pending_owner'; p.history = p.history.concat([H(me.short, 'Gửi duyệt', '12/12 09:50')]); return p; }); this.setState({ toast: 'Đã gửi duyệt. Bài đang chờ Trưởng phòng duyệt.' }); },
+      canApproveHere: (s.role === 'owner' && curRaw.status === 'pending_owner') || (s.role === 'legal' && curRaw.status === 'pending_legal'),
+      canSimPublish: curRaw.status === 'approved' && s.role !== 'sales',
+      simPublish: () => { this.updPost(curRaw.id, (p) => { p.status = 'published'; p.link = (p.brand === 'm' ? 'facebook.com/mytocelmsk' : 'facebook.com/linhtech') + '/posts/' + (p.id === 'new' ? '1099' : '1077') + ' (mẫu)'; return p; }); this.setState({ toast: 'Bài đã được đăng qua Windsor.ai. Trạng thái chuyển sang Đã đăng.' }); },
+      retryPublish: () => { this.updPost(curRaw.id, (p) => { p.status = 'published'; p.link = 'facebook.com/mytocelmsk/posts/1052 (mẫu)'; return p; }); this.setState({ toast: 'Đăng lại thành công.' }); },
+      curProd, approvalSteps, noHistory: curRaw.history.length === 0, dayOptions,
+      setCurDay: (e) => { const d = parseInt(e.target.value, 10); this.updPost(curRaw.id, (p) => { p.day = d; return p; }); },
+      commentDraft: s.commentDraft, setComment: (e) => this.setState({ commentDraft: e.target.value }),
+      addComment: () => { if (!s.commentDraft.trim()) return; const txt = s.commentDraft; this.updPost(curRaw.id, (p) => { p.comments = p.comments.concat([{ who: me.short, text: txt }]); return p; }); this.setState({ commentDraft: '' }); },
+      queue, queueEmpty: queue.length === 0,
+      queueIntro: s.role === 'owner' ? 'Bạn duyệt bước 1 (nội dung). Duyệt xong, bài chuyển sang Pháp chế.' : s.role === 'legal' ? 'Bạn duyệt bước 2 (luật quảng cáo). Duyệt xong, bài được hẹn giờ đăng.' : 'Bài của bạn đang chờ duyệt. Chỉ Trưởng phòng và Pháp chế bấm duyệt được.',
+      rejectReason: s.rejectReason, rejectErr: s.rejectErr, setRejectReason: (e) => this.setState({ rejectReason: e.target.value, rejectErr: false }),
+      cancelReject: () => this.setState({ rejectFor: null }),
+      confirmReject: () => { if (!s.rejectReason.trim()) { this.setState({ rejectErr: true }); return; } const id = s.rejectFor; const reason = s.rejectReason; this.updPost(id, (p) => { p.status = 'writing'; p.history = p.history.concat([H(me.short, 'Yêu cầu sửa', '12/12 10:10', reason)]); return p; }); this.setState({ rejectFor: null, rejectReason: '', toast: 'Đã gửi yêu cầu sửa. Bài quay về trạng thái Đang viết.' }); },
+      suggestions, msgs, asstInput: s.asstInput, setAsstInput: (e) => this.setState({ asstInput: e.target.value }),
+      sendAsst: () => { if (s.asstInput.trim()) this.askAssistant(s.asstInput.trim()); },
+      campRows, camp, hasCamp: !!camp, importOpen: s.importOpen, importPick: s.importStep === 0, importPreview: s.importStep === 1,
+      openImport: () => this.setState({ importOpen: true, importStep: 0 }), closeImport: () => this.setState({ importOpen: false }), pickFile: () => this.setState({ importStep: 1 }),
+      saveImport: () => this.setState({ importOpen: false, importStep: 0, toast: 'Đã lưu 3 dòng số liệu mới vào chiến dịch “Cuối năm – Bệnh viện”. Bỏ qua 2 dòng trùng.' }),
+      leadIntro: s.role === 'sales' ? 'Bạn thấy lead được giao cho mình và lead chưa giao. Cập nhật trạng thái sau mỗi lần liên hệ.' : 'Lead từ các chiến dịch. Sales cập nhật kết quả để biết chiến dịch nào ra đơn.',
+      leadTabs, leadRows, leadCamp: s.leadCamp, setLeadCamp: (e) => this.setState({ leadCamp: e.target.value }), cantAssign: s.role !== 'owner',
+      exportLeads: () => this.setState({ toast: 'Đã xuất file lead-12-2026.xlsx (' + leadRows.length + ' dòng).' }),
+      addLeadOpen: s.addLeadOpen, toggleAddLead: () => this.setState({ addLeadOpen: !s.addLeadOpen }), newLeadName: s.newLeadName, setNewLeadName: (e) => this.setState({ newLeadName: e.target.value }),
+      addLead: () => { const nl = { id: 'l' + (s.leads.length + 1), name: s.newLeadName || 'Khách mới', contact: 'Nhập tay', need: 'Cần tư vấn', type: 'B2C', phone: '0987 *** 321', camp: 'c1', sales: '', status: 'new', value: 0 }; this.setState({ leads: [nl].concat(s.leads), addLeadOpen: false, leadTab: 'all', toast: 'Đã thêm lead “' + nl.name + '”.' }); },
+      reportKpis, cplBars, winBars, assetTabs, assetItems,
+      prodRows, selProd: { name: sp.name, phrases: sp.phrases }, canEditProducts: s.role === 'owner' || s.role === 'legal',
+      prodIntro: s.role === 'member' ? 'Bạn chỉ xem được. Pháp chế và Trưởng phòng cập nhật giấy phép.' : 'Giấy phép sắp hết hạn (30 ngày) tô vàng, đã hết hạn tô đỏ. Bài gắn sản phẩm hết hạn sẽ không được hẹn giờ.',
+      setTabs, setBrands: s.setTab === 'brands', setChannels: s.setTab === 'channels', setMembers: s.setTab === 'members', setWindsor: s.setTab === 'windsor',
+      testWindsor: () => this.setState({ toast: 'Kết nối Windsor.ai hoạt động. Page “Mytocel MSK Việt Nam” cần kết nối lại.' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Form đăng ký tư vấn – Mytocel MSK</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#115E59}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #99F6E4;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 40px 20px; background: #F0F7F6; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B262E; display: flex; justify-content: center; align-items: flex-start">
+  <div style="width: 100%; max-width: 560px; background: #FFFFFF; border: 1px solid #DCE7E5; border-radius: 18px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div data-picture-slot="contain" style="width: 52px; height: 52px; border-radius: 12px; background: #E6F4F1; color: #0F766E; font-size: 11px; display: flex; align-items: center; justify-content: center">Logo</div>
+      <div style="display: flex; flex-direction: column">
+        <strong style="font-size: 16px">Mytocel MSK Việt Nam</strong>
+        <span style="font-size: 13px; color: #56626B">Chương trình: Cuối năm – Bệnh viện</span>
+      </div>
+    </div>
+    <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; line-height: 1.3">Đăng ký nhận tư vấn và báo giá</h1>
+          <p style="margin: 6px 0 0; color: #56626B; line-height: 1.5">Để lại thông tin, nhân viên tư vấn sẽ gọi lại cho bạn trong giờ hành chính.</p>
+        </div>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="font-size: 14px; font-weight: 600; padding: 0 0 8px">Bạn là</legend>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <label style="{{b2bStyle}}"><input type="radio" name="loai" checked="{{isB2B}}" onChange="{{pickB2B}}" style="width: 18px; height: 18px"> Bệnh viện / phòng khám</label>
+            <label style="{{b2cStyle}}"><input type="radio" name="loai" checked="{{isB2C}}" onChange="{{pickB2C}}" style="width: 18px; height: 18px"> Cá nhân</label>
+          </div>
+        </fieldset>
+        <sc-if value="{{isB2B}}" hint-placeholder-val="{{ true }}">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Tên bệnh viện / phòng khám
+            <input placeholder="VD: Phòng khám Đa khoa An Bình" style="height: 46px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 12px; font-weight: 400">
+          </label>
+        </sc-if>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Họ tên người liên hệ
+          <input placeholder="Nguyễn Văn A" style="height: 46px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 12px; font-weight: 400">
+        </label>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Số điện thoại
+            <input type="tel" placeholder="09xx xxx xxx" style="height: 46px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 12px; font-weight: 400">
+          </label>
+          <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email (không bắt buộc)
+            <input type="email" placeholder="ten@email.com" style="height: 46px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 12px; font-weight: 400">
+          </label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Bạn quan tâm tới
+          <select style="height: 46px; border: 1px solid #CDD5DA; border-radius: 10px; padding: 0 10px; background: #FFFFFF; font-weight: 400"><option>Máy massage trị liệu M1</option><option>Máy đo huyết áp BP-200</option><option>Đai nhiệt hồng ngoại cột sống</option><option>Chưa rõ, cần tư vấn</option></select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nhu cầu cụ thể (không bắt buộc)
+          <textarea rows="3" placeholder="VD: cần báo giá 10 máy cho khoa phục hồi chức năng" style="border: 1px solid #CDD5DA; border-radius: 10px; padding: 10px 12px; font-weight: 400; resize: vertical"></textarea>
+        </label>
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; background: #F8FAFB; border: 1px solid #E5E9EC; border-radius: 10px; padding: 12px">
+          <input type="checkbox" checked="{{agree}}" onChange="{{toggleAgree}}" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none">
+          <span>Tôi đồng ý cho công ty liên hệ tư vấn qua điện thoại, Zalo hoặc email, và lưu thông tin này cho mục đích tư vấn.</span>
+        </label>
+        <sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; color: #B91C1C">Vui lòng đánh dấu đồng ý để chúng tôi được phép liên hệ với bạn.</span></sc-if>
+        <button onClick="{{submit}}" style="height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Gửi thông tin</button>
+        <p style="margin: 0; font-size: 12px; color: #56626B; line-height: 1.5">Thông tin của bạn được bảo vệ theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-size: 24px">Cảm ơn bạn đã đăng ký</h1>
+        <p style="margin: 0; line-height: 1.55">Nhân viên tư vấn sẽ liên hệ với bạn trong vòng 1 ngày làm việc.</p>
+        <div style="background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 10px; padding: 12px; font-size: 13px; color: #0F5F58; line-height: 1.5">Trong app: lead mới xuất hiện ở màn hình Lead, trạng thái "Mới", gắn chiến dịch "Cuối năm – Bệnh viện", chờ Trưởng phòng giao cho sales.</div>
+        <a href="Main.dc.html">Về app (màn hình chính)</a>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { type: 'b2b', agree: false, err: false, sent: false }; }
+  renderVals() {
+    const s = this.state;
+    const opt = (on) => 'flex: 1 1 200px; display: flex; gap: 8px; align-items: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 2px solid ' + (on ? '#0F766E' : '#E5E9EC') + '; background: ' + (on ? '#F0FDFA' : '#FFFFFF');
+    return {
+      isB2B: s.type === 'b2b', isB2C: s.type === 'b2c', b2bStyle: opt(s.type === 'b2b'), b2cStyle: opt(s.type === 'b2c'),
+      pickB2B: () => this.setState({ type: 'b2b' }), pickB2C: () => this.setState({ type: 'b2c' }),
+      agree: s.agree, toggleAgree: () => this.setState({ agree: !s.agree, err: false }), showErr: s.err,
+      sent: s.sent, notSent: !s.sent,
+      submit: () => { if (!s.agree) { this.setState({ err: true }); return; } this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
