@@ -1,0 +1,373 @@
+{
+  "name": "Chatbot Messenger bán hàng",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Chatbot Facebook Messenger bán hàng\n1. Nút **Trả mã xác minh cho Facebook**: thay chữ DAT_MA_XAC_MINH bằng mã bạn tự đặt.\n2. Nút **Gửi trả lời Messenger**: tạo thông tin đăng nhập kiểu *Query Auth*, tên `access_token`, giá trị là Page Access Token.\n3. Nối tài khoản Google cho 2 nút Google Sheets và dán link file Google Sheets.\n4. Nối API key Gemini.\n5. Bật **Active**, rồi khai báo webhook trong Meta for Developers.\n\nXem hướng dẫn đầy đủ trong n8n/HUONG-DAN.md",
+        "height": 340,
+        "width": 560
+      },
+      "id": "09337e88-e42a-452b-be7c-f4bd8146f79e",
+      "name": "Ghi chú -80-400",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "messenger-bot",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "adf3a9f4-92a7-406c-a5f0-90d06e5646f2",
+      "name": "Facebook xác minh webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        480
+      ],
+      "webhookId": "1f620fbd-8055-49e5-9401-8a198868986a"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.verify_token'] === 'DAT_MA_XAC_MINH' ? $json.query['hub.challenge'] : 'sai ma xac minh' }}",
+        "options": {}
+      },
+      "id": "207a1be4-2b73-4f07-a98f-a07bdcc949c3",
+      "name": "Trả mã xác minh cho Facebook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "messenger-bot",
+        "options": {}
+      },
+      "id": "6f283a21-ec6b-487b-b60a-5bf5c4cfd15b",
+      "name": "Messenger gửi tin đến",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6698a603-bf8a-4600-b266-8281dcee232d"
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const body = item.json.body || {};\n  if (body.object !== 'page') continue;\n  for (const entry of body.entry || []) {\n    for (const ev of entry.messaging || []) {\n      const msg = ev.message;\n      if (!msg || msg.is_echo) continue;          // bỏ tin do chính Page gửi\n      const psid = ev.sender && ev.sender.id;\n      if (!psid) continue;\n      let text = (msg.text || '').trim();\n      if (!text) text = '[Khách gửi ảnh/sticker/tệp, không có chữ]';\n      out.push({ json: { psid, text, sessionId: 'fb-' + psid } });\n    }\n  }\n}\nreturn out;\n"
+      },
+      "id": "ef8d6730-256c-4339-8c07-880275fb9209",
+      "name": "Đọc tin nhắn Messenger",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "Bạn là nhân viên tư vấn bán hàng online của công ty, trả lời khách nhắn tin qua Facebook Messenger.\n\nCÁCH TRẢ LỜI\n- Tiếng Việt, xưng \"em\", gọi khách là \"anh/chị\". Ngắn gọn (tối đa 5 câu), thân thiện, dễ đọc trên điện thoại.\n- Khi khách hỏi sản phẩm, giá, quy cách: LUÔN dùng công cụ \"Tra bảng giá\" rồi trả lời đúng theo bảng. Không có trong bảng thì nói em sẽ nhờ nhân viên kinh doanh báo lại, TUYỆT ĐỐI không tự bịa giá hay thông số.\n- Có link ảnh trong bảng giá thì gửi kèm link ảnh.\n\nLUẬT QUẢNG CÁO Y TẾ (bắt buộc)\n- Không nói sản phẩm chữa khỏi, điều trị, thay thế thuốc hay thay thế bác sĩ. Không cam kết hiệu quả 100%, không \"tốt nhất\", không so sánh hay chê đối thủ.\n- Khách hỏi về bệnh, triệu chứng, cách dùng thuốc: khuyên khách hỏi bác sĩ hoặc dược sĩ; chỉ nêu công dụng đúng như cột \"Mô tả ngắn\" của bảng giá.\n- Có số lưu hành trong bảng thì được nêu khi khách hỏi.\n\nGHI SỔ KHÁCH (theo Nghị định 13/2023 về dữ liệu cá nhân)\n- Khi khách muốn mua, muốn báo giá số lượng lớn (bệnh viện, phòng khám, nhà thuốc) hoặc cần tư vấn thêm: xin tên, số điện thoại và hỏi rõ \"Anh/chị có đồng ý để nhân viên bên em gọi lại tư vấn không ạ?\".\n- CHỈ khi khách đã đồng ý và đã cho số điện thoại thì mới dùng công cụ \"Ghi sổ khách\", rồi báo khách là nhân viên sẽ liên hệ sớm trong giờ hành chính.\n- Không hỏi thông tin không cần thiết (CCCD, địa chỉ nhà...) khi chưa chốt đơn.\n\nNgoài giờ làm việc vẫn trả lời bình thường, và nói rõ nhân viên sẽ gọi lại vào giờ hành chính."
+        }
+      },
+      "id": "a731c3de-0d5a-4017-8996-1cfed04b5a90",
+      "name": "Trợ lý bán hàng",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "874bfd69-6f65-438e-86a1-6c3981eabb45",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        340,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "id": "cc21e50a-c69e-4e7e-a991-d4bcd3a2fe67",
+      "name": "Nhớ hội thoại",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Tra bảng giá: trả về danh sách sản phẩm của công ty với giá, đơn vị, mô tả ngắn, số lưu hành và link ảnh. Dùng mỗi khi khách hỏi về sản phẩm hoặc giá.",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "BangGia",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "ee6c2000-6111-4c47-a684-554e6a77f934",
+      "name": "Tra bảng giá",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        620,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Ghi sổ khách: lưu thông tin khách cần nhân viên gọi lại. CHỈ dùng khi khách đã đồng ý cho liên hệ và đã cho số điện thoại.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SoKhach",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Thời gian": "={{ $now.setZone('Asia/Ho_Chi_Minh').toFormat('yyyy-MM-dd HH:mm') }}",
+            "Kênh": "Messenger",
+            "Tên": "={{ $fromAI('ten', 'Tên khách, hoặc tên người liên hệ kèm tên bệnh viện/phòng khám/nhà thuốc', 'string') }}",
+            "Điện thoại": "={{ $fromAI('dien_thoai', 'Số điện thoại khách đã cung cấp', 'string') }}",
+            "Nhu cầu": "={{ $fromAI('nhu_cau', 'Khách cần sản phẩm gì, số lượng, ghi chú quan trọng', 'string') }}",
+            "Đồng ý liên hệ": "Có",
+            "Mã khách trên kênh": "={{ $('Đọc tin nhắn Messenger').item.json.psid }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Thời gian",
+              "displayName": "Thời gian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kênh",
+              "displayName": "Kênh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tên",
+              "displayName": "Tên",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Điện thoại",
+              "displayName": "Điện thoại",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nhu cầu",
+              "displayName": "Nhu cầu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Đồng ý liên hệ",
+              "displayName": "Đồng ý liên hệ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mã khách trên kênh",
+              "displayName": "Mã khách trên kênh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c95a1143-6d6b-42ca-96a6-8e34e8488d10",
+      "name": "Ghi sổ khách",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        760,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v24.0/me/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ recipient: { id: $('Đọc tin nhắn Messenger').item.json.psid }, messaging_type: 'RESPONSE', message: { text: String($json.output).slice(0, 1900) } }) }}",
+        "options": {}
+      },
+      "id": "57ba676e-dc65-419c-935a-80eeaace2bbb",
+      "name": "Gửi trả lời Messenger",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Facebook xác minh webhook": {
+      "main": [
+        [
+          {
+            "node": "Trả mã xác minh cho Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Messenger gửi tin đến": {
+      "main": [
+        [
+          {
+            "node": "Đọc tin nhắn Messenger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc tin nhắn Messenger": {
+      "main": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trợ lý bán hàng": {
+      "main": [
+        [
+          {
+            "node": "Gửi trả lời Messenger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhớ hội thoại": {
+      "ai_memory": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tra bảng giá": {
+      "ai_tool": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ghi sổ khách": {
+      "ai_tool": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "active": false
+}

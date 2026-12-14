@@ -1,0 +1,392 @@
+{
+  "name": "Chatbot Zalo bán hàng",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Chatbot Zalo bán hàng\n1. Nhánh dưới: điền token và link, bấm **Execute workflow** 1 lần để Zalo biết gửi tin về đâu.\n2. Nút **Gửi trả lời Zalo**: dán token bot vào ô URL (thay chữ DAN_TOKEN_ZALO_BOT_O_DAY).\n3. Nối tài khoản Google cho 2 nút Google Sheets và dán link file Google Sheets.\n4. Nối API key Gemini.\n5. Bật **Active** (góc trên phải).\n\nXem hướng dẫn đầy đủ trong n8n/HUONG-DAN.md",
+        "height": 320,
+        "width": 560
+      },
+      "id": "d6daac8a-fa39-473f-9b62-47a72903a162",
+      "name": "Ghi chú -80-380",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -380
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zalo-bot",
+        "options": {}
+      },
+      "id": "a70e4628-c000-49d2-b49b-d8a70b59c11f",
+      "name": "Zalo gửi tin đến",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "9f1bbfc0-6ddb-47c7-bcae-9bc56c37cb7d"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== CẤU HÌNH: điền 1 lần =====\n// Mã bí mật bạn tự đặt (8-256 ký tự, chữ và số), phải trùng với mã ở nút \"Đăng ký webhook\".\nconst SECRET = 'DAT_MA_BI_MAT_O_DAY';\n// ================================\n\nconst out = [];\nfor (const item of $input.all()) {\n  const headers = item.json.headers || {};\n  if (SECRET && headers['x-bot-api-secret-token'] !== SECRET) continue; // tin giả mạo, bỏ qua\n  const body = item.json.body || {};\n  const r = body.result || body;\n  const m = r.message || {};\n  const chatId = (m.chat && m.chat.id) || (m.from && m.from.id);\n  if (!chatId) continue;\n  let text = (m.text || '').trim();\n  if (!text) text = '[Khách gửi ảnh/sticker/tệp, không có chữ]';\n  out.push({ json: {\n    chatId: String(chatId),\n    userName: (m.from && m.from.display_name) || '',\n    text,\n    sessionId: 'zalo-' + chatId,\n  }});\n}\nreturn out;\n"
+      },
+      "id": "f2047e3f-8a58-4c59-a73f-9f8a218f87b0",
+      "name": "Đọc tin nhắn Zalo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "Bạn là nhân viên tư vấn bán hàng online của công ty, trả lời khách nhắn tin qua Zalo.\n\nCÁCH TRẢ LỜI\n- Tiếng Việt, xưng \"em\", gọi khách là \"anh/chị\". Ngắn gọn (tối đa 5 câu), thân thiện, dễ đọc trên điện thoại.\n- Khi khách hỏi sản phẩm, giá, quy cách: LUÔN dùng công cụ \"Tra bảng giá\" rồi trả lời đúng theo bảng. Không có trong bảng thì nói em sẽ nhờ nhân viên kinh doanh báo lại, TUYỆT ĐỐI không tự bịa giá hay thông số.\n- Có link ảnh trong bảng giá thì gửi kèm link ảnh.\n\nLUẬT QUẢNG CÁO Y TẾ (bắt buộc)\n- Không nói sản phẩm chữa khỏi, điều trị, thay thế thuốc hay thay thế bác sĩ. Không cam kết hiệu quả 100%, không \"tốt nhất\", không so sánh hay chê đối thủ.\n- Khách hỏi về bệnh, triệu chứng, cách dùng thuốc: khuyên khách hỏi bác sĩ hoặc dược sĩ; chỉ nêu công dụng đúng như cột \"Mô tả ngắn\" của bảng giá.\n- Có số lưu hành trong bảng thì được nêu khi khách hỏi.\n\nGHI SỔ KHÁCH (theo Nghị định 13/2023 về dữ liệu cá nhân)\n- Khi khách muốn mua, muốn báo giá số lượng lớn (bệnh viện, phòng khám, nhà thuốc) hoặc cần tư vấn thêm: xin tên, số điện thoại và hỏi rõ \"Anh/chị có đồng ý để nhân viên bên em gọi lại tư vấn không ạ?\".\n- CHỈ khi khách đã đồng ý và đã cho số điện thoại thì mới dùng công cụ \"Ghi sổ khách\", rồi báo khách là nhân viên sẽ liên hệ sớm trong giờ hành chính.\n- Không hỏi thông tin không cần thiết (CCCD, địa chỉ nhà...) khi chưa chốt đơn.\n\nNgoài giờ làm việc vẫn trả lời bình thường, và nói rõ nhân viên sẽ gọi lại vào giờ hành chính."
+        }
+      },
+      "id": "a1948202-a32e-4d60-bf27-651d82d3c509",
+      "name": "Trợ lý bán hàng",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "f345c898-aed5-4329-a35d-9e9c9c093e93",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        340,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "id": "87cde6fe-a74a-4a94-9616-fe49e5c77290",
+      "name": "Nhớ hội thoại",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Tra bảng giá: trả về danh sách sản phẩm của công ty với giá, đơn vị, mô tả ngắn, số lưu hành và link ảnh. Dùng mỗi khi khách hỏi về sản phẩm hoặc giá.",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "BangGia",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "27255a5d-ec14-4983-817a-d89cd9fbf4d6",
+      "name": "Tra bảng giá",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        620,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Ghi sổ khách: lưu thông tin khách cần nhân viên gọi lại. CHỈ dùng khi khách đã đồng ý cho liên hệ và đã cho số điện thoại.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SoKhach",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Thời gian": "={{ $now.setZone('Asia/Ho_Chi_Minh').toFormat('yyyy-MM-dd HH:mm') }}",
+            "Kênh": "Zalo",
+            "Tên": "={{ $fromAI('ten', 'Tên khách, hoặc tên người liên hệ kèm tên bệnh viện/phòng khám/nhà thuốc', 'string') }}",
+            "Điện thoại": "={{ $fromAI('dien_thoai', 'Số điện thoại khách đã cung cấp', 'string') }}",
+            "Nhu cầu": "={{ $fromAI('nhu_cau', 'Khách cần sản phẩm gì, số lượng, ghi chú quan trọng', 'string') }}",
+            "Đồng ý liên hệ": "Có",
+            "Mã khách trên kênh": "={{ $('Đọc tin nhắn Zalo').item.json.chatId }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Thời gian",
+              "displayName": "Thời gian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kênh",
+              "displayName": "Kênh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tên",
+              "displayName": "Tên",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Điện thoại",
+              "displayName": "Điện thoại",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nhu cầu",
+              "displayName": "Nhu cầu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Đồng ý liên hệ",
+              "displayName": "Đồng ý liên hệ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mã khách trên kênh",
+              "displayName": "Mã khách trên kênh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "abca9d35-f49e-4f65-9629-3c4de00c0d45",
+      "name": "Ghi sổ khách",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        760,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://bot-api.zaloplatforms.com/botDAN_TOKEN_ZALO_BOT_O_DAY/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: $('Đọc tin nhắn Zalo').item.json.chatId, text: String($json.output).slice(0, 1900) }) }}",
+        "options": {}
+      },
+      "id": "676ac282-0b1c-495b-b31c-d6a2877b48e1",
+      "name": "Gửi trả lời Zalo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "17213307-ed91-4b62-998c-2cfcb2792444",
+      "name": "Bấm để đăng ký webhook (1 lần)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== CẤU HÌNH: điền rồi bấm \"Execute workflow\" ở nhánh này 1 lần =====\nconst BOT_TOKEN = 'DAN_TOKEN_ZALO_BOT_O_DAY';\n// Link Production URL của nút \"Zalo gửi tin đến\" (bấm vào nút đó, chọn tab Production URL, Copy)\nconst WEBHOOK_URL = 'https://TEN-CUA-BAN.app.n8n.cloud/webhook/zalo-bot';\nconst SECRET = 'DAT_MA_BI_MAT_O_DAY'; // trùng với nút \"Đọc tin nhắn Zalo\"\n// =====================================================================\nreturn [{ json: { url: `https://bot-api.zaloplatforms.com/bot${BOT_TOKEN}/setWebhook`,\n                  body: { url: WEBHOOK_URL, secret_token: SECRET } } }];\n"
+      },
+      "id": "5044b72d-cda2-4c0f-bccf-1656b6e6c10a",
+      "name": "Cấu hình đăng ký",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "07828c71-b572-4c50-8ed6-5dd558595154",
+      "name": "Đăng ký webhook với Zalo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Zalo gửi tin đến": {
+      "main": [
+        [
+          {
+            "node": "Đọc tin nhắn Zalo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc tin nhắn Zalo": {
+      "main": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trợ lý bán hàng": {
+      "main": [
+        [
+          {
+            "node": "Gửi trả lời Zalo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bấm để đăng ký webhook (1 lần)": {
+      "main": [
+        [
+          {
+            "node": "Cấu hình đăng ký",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cấu hình đăng ký": {
+      "main": [
+        [
+          {
+            "node": "Đăng ký webhook với Zalo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhớ hội thoại": {
+      "ai_memory": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tra bảng giá": {
+      "ai_tool": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ghi sổ khách": {
+      "ai_tool": [
+        [
+          {
+            "node": "Trợ lý bán hàng",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "active": false
+}
